@@ -1,0 +1,107 @@
+import AwardLink from './AwardLink'
+import {Challenge} from './Checks'
+import Illustration from "./Illustration"
+import {advanced} from './advanced'
+import {Button} from './ui/button'
+import {Card} from './ui/card'
+import {Progress} from './ui/progress'
+import {Multi,Pick} from './Choices'
+import {Slider} from './ui/slider'
+import {remember,numbered} from './learning'
+import {useRef} from 'react'
+import Theory,{Aim,Guide} from "./Theory"
+import {useEffect,useState} from 'react'
+import {ArrowRight,RotateCcw,Check,Lightbulb} from 'lucide-react'
+import Path from './Path'
+import {models} from './models'
+import {cases} from './cases'
+import {lessons,modules,nextLesson,previousLesson,topic,coreLessonCount,order} from './catalog'
+const fmt=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+const stages=['Predict','Experiment','Explain','Apply']
+function Plot({values,unit,target}:{values:number[],unit:string,target:number}){
+ const top=Math.max(...values,target,1)
+ const x=(i:number)=>30+i*540/(values.length-1)
+ const y=(n:number)=>160-135*n/top
+ return <><svg className="plot" viewBox="0 0 600 200" role="img" aria-label={unit+' series '+values.join(', ')}>
+ {[0,.5,1].map(f=><path key={f} d={'M30 '+y(top*f)+'h540'} stroke="#d6dfef"/>)}
+ {target>0&&<path d={'M30 '+y(target)+'h540'} stroke="#b25600" strokeDasharray="5 4" strokeWidth="2"/>}
+ <polyline stroke="#2458df" strokeWidth="3" fill="none" points={values.map((n,i)=>x(i)+','+y(n)).join(' ')}/>
+ {values.map((n,i)=><g key={i}><circle cx={x(i)} cy={y(n)} r="4" fill="white" stroke="#2458df" strokeWidth="2"><title>{unit} {i} · {fmt(n)}</title></circle>
+ {(i===0||i===values.length-1||n===top&&values.indexOf(top)===i)&&<text x={x(i)} y={y(n)-9} textAnchor="middle">{fmt(n)}</text>}</g>)}
+ <text x="30" y="188">{unit} 0</text><text x="570" y="188" textAnchor="end">{unit} {values.length-1}</text></svg>
+ <details><summary>View data by {unit}</summary><p>{values.map((v,i)=>i+' → '+fmt(v)).join('  ·  ')}</p></details></>
+}
+export default function Experiment({id}:{id:number}){
+ const l=lessons[id],m=models[l.slug],c=cases[l.slug],next=nextLesson(id),prev=previousLesson(id)
+ const nextCore=order.slice(order.indexOf(id)+1).find(i=>i<coreLessonCount)
+ const defaults=m.controls.map(t=>t[4]),baseline=m.run(defaults[0],defaults[1])
+ const practice=advanced[id-14]?.practice||[]
+ const initial={round:0,choice:-1,checked:false,step:0,pick:-1,settings:defaults,answers:[] as number[],graded:false,done:false}
+ const restored=useRef(false)
+ const [p,set]=useState(initial),[ready,init]=useState(false),[error,warn]=useState(false)
+ const update=(patch:Partial<typeof p>)=>set(old=>({...old,...patch}))
+ useEffect(()=>{try{const data=JSON.parse(localStorage.getItem(l.key)||'null')
+ if(data&&Array.isArray(data.answers)&&data.settings?.length===2&&stages[data.step])update(data)}catch{warn(true)}init(true)},[])
+ useEffect(()=>{if(ready)try{localStorage.setItem(l.key,JSON.stringify(p));if(restored.current)remember(l.key);restored.current=true}catch{warn(true)}},[ready,p])
+ const {step,pick,settings,answers,graded,done}=p
+ const q=practice[p.round]
+ const values=m.run(settings[0],settings[1])
+ const correct=c.options.every(([,yes],i)=>yes===answers.includes(i))
+ const move=(n:number)=>{update({step:n});window.scrollTo(0,0)}
+ function advance(){
+ if(step<3)move(step+1)
+ else if(q){
+ if(!p.checked)update({checked:true})
+ else update({round:p.round+Number(p.choice===q.right),checked:false,choice:-1})
+ }else if(graded)update({answers:[],graded:false})
+ else update({graded:true,done:correct})
+ }
+ return <><Path/><main>
+ <div className="meta"><b>Module {topic(id)+1}</b>{modules[topic(id)]} <span>/</span> {numbered(id)}{id>=coreLessonCount?' · Optional extension':''}</div>
+ <h1>{l.title}</h1><p className="intro">{c.intro}</p>
+ <Aim id={id}/><div className="layout" id="simulation">
+ <Card className="lab">
+ <div className="bar"><h2>{l.concept}</h2><Button className="reset" title="Reset parameters" aria-label="Reset parameters" onClick={()=>update({settings:defaults})}><RotateCcw size={18}/></Button></div>
+ <Illustration id={id} settings={settings} values={values} predict={!step}/>
+ {step>0&&<div className="knobs">{m.controls.map(([name,min,max,inc],i)=><label key={name}>{name}<output>{settings[i]}</output>
+ <Slider aria-label={name} min={min} max={max} step={inc} value={[settings[i]]} onValueChange={([n])=>update({settings:settings.map((v,j)=>i===j?n:v)})}/>
+ <span>{min} <span>{max}</span></span></label>)}</div>}
+ <div className="visual">
+ {step===0?<><div className="eyebrow">Starting conditions</div>
+ <div className="starting">{m.controls.map(([name,,,,v])=><div key={name}><strong>{v}</strong>{name}</div>)}</div>
+ <p>{m.formula}</p></>:<>
+ {m.unit&&<><b>{l.slug==='feedback'?'Replicas · Target 12':l.slug==='staffing'?'Cumulative project hours':'Active tickets'}</b><Plot values={values.slice(3)} unit={m.unit} target={l.slug==='feedback'?12:0}/></>}
+ <div className="compare"><span>Measure</span><span>Initial</span><span>Now</span></div>
+ {m.labels.map((label,i)=><div key={label} className="measure">
+ <div className="compare"><span>{label}</span><span>{fmt(baseline[i])}</span><b>{fmt(values[i])}</b></div>
+ <div className="meter"><div style={{width:(100*values[i]/Math.max(values[i],baseline[i],1))+'%'}}/><i style={{left:(100*baseline[i]/Math.max(values[i],baseline[i],1))+'%'}}/></div></div>)}
+ <small>Each bar compares one measure with its initial value, marked by a dark tick.</small></>}
+ </div>
+ </Card>
+ <Card className="question">
+ <Progress aria-label="Step progress" value={(step+1)*25}/>
+ <div className="eyebrow">Step {step+1} of 4 · {stages[step]}</div>
+ {step===0&&<><h2>Make a prediction</h2><p>{c.ask}</p>
+ <Pick options={c.picks} pick={pick} choose={i=>update({pick:i})}/></>}
+ {step===1&&<><h2>{pick===c.right?'You called it':'Check the result'}</h2><p>At the initial settings, the answer is <b>{c.picks[c.right]}</b>. {c.why}</p>
+ <Challenge id={id} settings={settings} values={values}/></>}
+ {step===2&&<Guide id={id}/>}
+ {step===3&&q&&<><h2>Practice · {p.round+1} of {practice.length}</h2><p>{q.ask}</p>
+ <Pick options={q.picks} pick={p.choice} choose={choice=>update({choice})} disabled={p.checked}/>
+ {p.checked&&<p role="status"><b>{p.choice===q.right?'Correct. ':'Review your answer. '}{q.picks[q.right]}.</b> {q.why}</p>}</>}
+ {step===3&&!q&&<><h2>{done?'Lesson complete':'Apply the concept'}</h2><p>{c.quiz} <b>Select all that apply.</b></p>
+ {c.options.map(([v,yes,why],i)=><div key={v}><Multi text={v} disabled={graded} checked={answers.includes(i)} toggle={()=>update({answers:answers.includes(i)?answers.filter(j=>i!==j):[...answers,i]})}/>
+ {graded&&<small><b>{yes?'Correct option':'Incorrect option'} · </b>{why}</small>}</div>)}
+ {graded&&<p role="status">{done?'You identified every correct option.':'Review the explanations and try again.'}</p>}</>}
+ {step===3&&done&&<AwardLink/>}{step===3&&done?<a className="lessonLink" href={next?.href||'/review/'}>{next?'Next · '+next.title:'Take the field review'}<ArrowRight size={18}/></a>:
+ <Button className="next" disabled={step===0&&pick<0||step===3&&(q?p.choice<0:!answers.length)} onClick={advance}>{['Test prediction','Explore the concept','Apply what you learned',q?!p.checked?'Check answer':p.choice!==q.right?'Try again':p.round===2?'Apply to your team':'Next question':graded?'Try again':'Check answers'][step]}<ArrowRight size={18}/></Button>}
+ {step===3&&done&&next&&next.id>=coreLessonCount&&<a className="lessonLink" href={nextCore===undefined?'/review/':lessons[nextCore].href}>Skip optional extensions · {nextCore===undefined?'Field review':lessons[nextCore].title}</a>}
+ {step>0&&<Button className="back" onClick={()=>move(step-1)}>Back to {stages[step-1].toLowerCase()}</Button>}
+ {step===3&&done&&<Button className="back" onClick={()=>{set(initial);window.scrollTo(0,0)}}>Restart lesson</Button>}
+ </Card></div>
+ {error&&<p>Local storage unavailable. Progress may be lost on refresh.</p>}
+ <details><summary><Lightbulb size={18}/>Model assumptions</summary><p>{m.formula} These values are illustrative.</p></details>
+ <Theory id={id}/>
+ <div className="pager">{prev&&<a href={prev.href}>← {prev.title}</a>}<a href="/course/">All lessons</a></div>
+ </main></>
+}

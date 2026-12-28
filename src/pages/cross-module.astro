@@ -1,0 +1,18 @@
+---
+import Theme from '../Theme.astro'
+import Path from '../Path'
+import CrossModule from '../CrossModule'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import '../style.css'
+---
+<!DOCTYPE html>
+<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Cross-module exercises · Systems Thinking Lab</title></head>
+<body><Path client:load/><main>
+ <a class="back" href="/course/">Course dashboard</a>
+ <div class="eyebrow">Optional practice · 7 scenarios</div>
+ <h1>Cross-module exercises</h1>
+ <p class="intro">Apply concepts from different modules to realistic engineering decisions. These exercises provide immediate feedback and do not count toward the certificate.</p>
+ <CrossModule client:load/>
+ <div class="pager"><a class="back" href="/course/">Return to course dashboard</a></div>
+</main></body></html>

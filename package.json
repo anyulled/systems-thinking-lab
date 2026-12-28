@@ -1,0 +1,33 @@
+{
+  "name": "systems-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "astro dev",
+    "build": "astro build",
+    "test": "node --test test/*.ts"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "latest",
+    "@astrojs/react": "latest",
+    "@fontsource-variable/dancing-script": "^6.0.1",
+    "@fontsource-variable/dm-sans": "latest",
+    "@fontsource-variable/manrope": "latest",
+    "@fontsource/great-vibes": "^6.0.2",
+    "@tailwindcss/vite": "latest",
+    "@xyflow/react": "^12.10.0",
+    "astro": "^7",
+    "class-variance-authority": "latest",
+    "clsx": "latest",
+    "lucide-react": "latest",
+    "radix-ui": "latest",
+    "react": "^19",
+    "react-dom": "^19",
+    "tailwind-merge": "latest",
+    "tailwindcss": "latest"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

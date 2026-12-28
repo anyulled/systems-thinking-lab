@@ -1,0 +1,6 @@
+<script is:inline>
+try {
+ const choice=localStorage.getItem('systems-lab:theme')
+ document.documentElement.classList.toggle('dark',choice==='dark'||(!choice&&matchMedia('(prefers-color-scheme: dark)').matches))
+} catch {}
+</script>

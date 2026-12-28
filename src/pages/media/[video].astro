@@ -1,0 +1,31 @@
+---
+import Theme from '../../Theme.astro'
+import Path from '../../Path'
+import {moduleMedia} from '../../media'
+import {modules} from '../../catalog'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import '../../style.css'
+export function getStaticPaths(){
+ return moduleMedia.filter(a=>a.href!='/media/foundations/').map(asset=>({params:{video:asset.href.split('/')[2]},props:{asset}}))
+}
+const {asset}=Astro.props
+const returnLink='/course/module-'+(asset.module+1)+'/'
+---
+<!DOCTYPE html>
+<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<body><Path client:load/><main class="media-page">
+ <a class="back" href={returnLink}>Module {asset.module+1} · {modules[asset.module]}</a>
+ <div class="eyebrow">Optional multimedia · {asset.duration}</div>
+ <h1>{asset.title}</h1>
+ <section class="media-player" aria-label="video overview">
+   <iframe src={asset.embed} title={asset.title} width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen aria-describedby="media-note"></iframe>
+   <div class="media-meta"><span>Module {asset.module+1}</span><span>{asset.duration}</span></div>
+   <p><a href={asset.watch} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+   <p id="media-note">Optional enrichment: watching this video does not affect course progress, assessment or certificate eligibility.</p>
+   {asset.module===3&&<p class="media-clarification"><strong>Clarification (around 3:15):</strong> With 32 arrivals and 20 completions per day, the backlog grows by 12 per day. Under these constant rates, growth is linear, not exponential.</p>}
+ </section>
+ <section class="theory"><h2>Reflect before returning to the labs</h2><p>{asset.reflection}</p>
+  <div class="pager"><a href={returnLink}>Return to Module {asset.module+1}</a><a href="/course/#roadmap">Learning roadmap</a></div>
+ </section>
+</main></body></html>

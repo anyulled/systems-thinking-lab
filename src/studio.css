@@ -1,0 +1,34 @@
+.studio .workbench{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);gap:20px;margin-top:20px;align-items:start}
+.studio .workbench [data-slot=card]{padding:clamp(16px,2vw,26px)}
+.studio p{margin:12px 0 18px}
+.studio .hint{margin:12px 0}
+.studio .actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.studio .tabs{margin:24px 0}
+.studio .actions button,.studio .workbench button[data-slot=button]{padding:10px 12px;font-size:14px}
+.studio .actions [aria-pressed=true]{background:#2458df;color:white}
+.studio .choice{display:block;min-width:0;margin:6px 0}
+.studio [data-slot=select-trigger]{display:flex;justify-content:space-between;width:100%;margin-top:5px;height:auto;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.studio>.choice{max-width:460px}
+.studio .owners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studio .dial{font-size:14px;font-weight:650;margin-top:22px}
+.studio .numbers{font-variant-numeric:tabular-nums;margin:18px 0}
+.studio .numbers>div{display:grid;grid-template-columns:1.75fr repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center;text-align:right}
+.studio .numbers span:first-child,.studio .numbers b:first-child{text-align:left}
+.studio .numbers strong{color:var(--blue)}
+.studio .relation{margin:16px 0;padding-top:14px;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
+.studio .trend svg{width:100%;fill:var(--ink);font-size:16px}
+.studio .trend{padding:14px;background:var(--wash);border-radius:14px;margin:14px 0}
+.studio .canvas{height:365px;background:#f6f9ff;color:#17263d;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.studio .canvas button{border-radius:0;color:#17263d;background:white;padding:5px}
+.studio .canvas .react-flow__handle{width:12px;height:12px;background:#2458df;border:2px solid white}
+.studio .canvas .react-flow__node{overflow-wrap:anywhere}
+.studio input[data-slot=input]{height:auto;padding:10px;border:1px solid var(--line);border-radius:8px}
+.studio .canvas .react-flow__attribution a{color:#314d74}
+.studio .canvas .react-flow__edge-textbg{fill:white}
+@media(max-width:900px){.studio .workbench{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+.studio .numbers>div{font-size:12px;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:3px;overflow-wrap:anywhere}
+.studio .trend{padding:6px}.studio .canvas{height:300px}
+.studio .tabs{display:grid;grid-template-columns:1fr 1fr}.studio .actions button{min-height:44px}
+.studio .trend svg{font-size:21px}
+}

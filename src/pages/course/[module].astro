@@ -1,0 +1,26 @@
+---
+import Theme from '../../Theme.astro'
+import Path,{ModuleContent} from '../../Path'
+import {modules,coreTracks,extensionTracks} from '../../catalog'
+import {moduleHref,moduleIntroductions} from '../../module-info'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import '../../style.css'
+export function getStaticPaths(){
+ return modules.slice(0,7).map((name,index)=>({params:{module:'module-'+(index+1)},props:{name,index}}))
+}
+const {name,index}=Astro.props
+---
+<!DOCTYPE html>
+<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{name} · Systems Thinking Lab</title></head>
+<body><Path client:load/><main class="module-page">
+ <a class="back" href="/course/">All modules</a>
+ <div class="eyebrow">Module {index+1} of 7 · {coreTracks[index].length} core lessons · {extensionTracks[index].length} optional extensions</div>
+ <h1>{name}</h1>
+ <p class="intro">{moduleIntroductions[index]}</p>
+ <ModuleContent index={index} client:load/>
+ <div class="module-pager">
+ {index>0?<a href={moduleHref(index-1)}>Previous module · {modules[index-1]}</a>:<a href="/course/">Course dashboard</a>}
+ {index<6?<a href={moduleHref(index+1)}>Next module · {modules[index+1]}</a>:<a href="/kata/">Final architecture kata</a>}
+ </div>
+</main></body></html>

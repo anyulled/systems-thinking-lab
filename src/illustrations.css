@@ -1,0 +1,47 @@
+.lessonArt,.mechanism{--artInk:#203654;--wire:#476aa6;--tint:#e2ecff;--artPaper:#f6f9ff;--selected:#204ec4}
+.dark .lessonArt,.dark .mechanism{--artInk:#eff5ff;--wire:#9ebcf9;--tint:#283f60;--artPaper:#15253b;--selected:#a5c7ff}
+.lessonArt{margin:0;background-color:var(--artPaper);background-image:radial-gradient(color-mix(in srgb,var(--wire) 18%,transparent) 1px, transparent 1px);background-size:16px 16px;border-top:1px solid var(--line);color:var(--artInk)}
+.lessonArt>svg{width:96%;margin:auto;display:block;max-height:300px}
+.lessonArt figcaption,.traceFooter{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.lessonArt figcaption{font-size:14px;line-height:1.55;padding:12px 22px 16px;background:var(--artPaper)}
+.lessonArt figcaption button,.traceFooter button{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid var(--wire);border-radius:9px;padding:8px;color:var(--artInk);flex-shrink:0}
+.current{animation:advanceWire 1.25s linear infinite}
+@keyframes advanceWire{to{stroke-dashoffset:-32}}
+.still .current{animation-play-state:paused}
+.water{transition:height .3s,y .3s}
+.mechanism{margin-top:24px;padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--artPaper);color:var(--artInk)}
+.nodes{display:flex;margin-top:18px}
+.nodes>div{flex:1;display:flex;align-items:center;min-width:0}
+.nodes>div:last-child{flex:.75}
+.nodes button{width:75%;height:auto;white-space:normal!important;line-height:1.3;min-height:66px;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:10px;font-size:16px;border:2px solid var(--line);color:var(--artInk)}
+.nodes>div:last-child button{width:100%}
+.nodes button[aria-pressed=true]{background:var(--tint);border-color:var(--selected)}
+.nodes button.destination{border-color:var(--wire);border-style:dashed}
+.nodes span,.returnLink{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--wire);font-weight:800}
+.nodes span{width:25%}
+.nodes span svg:last-child{display:none}
+.returnLink{margin:0 10% 12px;border:2px solid var(--wire);border-radius:0 0 16px 16px;border-top:none;padding:7px}
+.mechanism .tracing{color:var(--selected);border-color:currentColor}
+.tracing svg{animation:traceLink 1.4s ease-in-out infinite}
+@keyframes traceLink{50%{transform:translateX(4px);opacity:.5}}
+.traceFooter{margin:18px 0 8px;line-height:1.55}
+.mechanism p:last-child{margin-bottom:0}
+.dark .scene{background:#15253b}
+.dark .scene text{fill:#eff5ff}
+.dark .scene #grid circle{fill:#304866}
+@media(max-width:700px){
+ .lessonArt>svg{width:100%}
+ .lessonArt figcaption{padding:10px 12px}
+ .mechanism{padding:14px}
+ .nodes,.traceFooter{flex-direction:column;align-items:stretch}
+ .nodes>div{flex-direction:column}
+ .nodes button,.nodes>div:last-child button{width:100%;min-height:42px}
+ .nodes span{height:36px}
+ .nodes span svg:first-child{display:none}
+ .nodes span svg:last-child{display:block}
+ .returnLink{margin:0 4%;font-size:14px}
+ .traceFooter button{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.lessonArt .current,.tracing svg{animation:none}.water{transition:none}}
+.lessonArt+.knobs{border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.lessonArt figcaption button[aria-label$="diagram"]{display:none}}

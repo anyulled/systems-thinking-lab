@@ -1,0 +1,36 @@
+---
+import Theme from '../../Theme.astro'
+import Path from '../../Path'
+import {kataMedia as asset} from '../../media'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import '../../style.css'
+---
+<!DOCTYPE html>
+<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<body><Path client:load/><main class="media-page">
+ <a class="back" href="/kata/">Final architecture kata</a>
+ <div class="eyebrow">Optional preparation · {asset.duration}</div>
+ <h1>{asset.title}</h1>
+ <p class="intro">Revisit systemic diagnosis, architectural trade-offs and organizational learning before tackling the checkout migration.</p>
+ <section class="media-player" aria-label="architecture kata video">
+  <iframe src={asset.embed} title={asset.title} width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen aria-describedby="media-note"></iframe>
+  <div class="media-meta"><span>Capstone preparation</span><span>{asset.duration}</span></div>
+  <p><a href={asset.watch} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+  <p id="media-note">Optional enrichment: watching this video does not affect course progress, assessment or certificate eligibility. It reviews systems-thinking concepts rather than walking through the six graded kata decisions.</p>
+ </section>
+ <section class="theory"><h2>Study notes and clarifications</h2>
+  <p>The numerical examples are illustrative scenarios, not measurements of actual industry performance.</p>
+  <ul class="media-notes">
+   <li><strong>0:43 · Local productivity:</strong> the 40% increase in code generation is an illustrative scenario; faster code generation alone does not establish improved customer delivery.</li>
+   <li><strong>2:10 · Constraints:</strong> if 32 pull requests arrive and 20 can be tested each day, the queue grows by 12 per day under constant rates. Delivery is at most 20 per day, assuming no additional downstream constraints.</li>
+   <li><strong>2:54 · Measurement:</strong> tickets closed and issues durably resolved are different outcomes. Define the denominator and observation window for each metric.</li>
+   <li><strong>3:37 · Systemic diagnosis:</strong> connect outages, recurring patterns, structures and assumptions rather than treating events in isolation.</li>
+   <li><strong>5:48 · Architectural trade-offs:</strong> monoliths and services do not have universally low or high cost, latency or blast radius. These depend on workload, coupling, failure isolation, deployment topology and operational capability.</li>
+   <li><strong>6:31 · Requisite variety:</strong> ensure the organization has sufficient response options for relevant disturbances, including appropriate delegation and escalation.</li>
+  </ul>
+  <h3>Reflect before starting the checkout migration</h3>
+  <ul class="media-notes"><li>What constrains the end-to-end customer outcome, and how would you detect it?</li><li>What trade-off would justify a different architectural boundary?</li><li>How would you test a reversible intervention without compromising payment integrity?</li></ul>
+  <div class="pager"><a href="/course/">Course dashboard</a><a href="/kata/">Start or resume the architecture kata</a></div>
+ </section>
+</main></body></html>

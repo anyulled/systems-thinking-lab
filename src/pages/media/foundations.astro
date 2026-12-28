@@ -1,0 +1,37 @@
+---
+import Theme from '../../Theme.astro'
+import Path from '../../Path'
+import {moduleMedia} from '../../media'
+import '@fontsource-variable/manrope'
+import '@fontsource-variable/dm-sans'
+import '../../style.css'
+const asset=moduleMedia[0]
+---
+<!DOCTYPE html>
+<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<body><Path client:load/><main class="media-page">
+ <a class="back" href="/course/module-1/">Module 1 · Foundations</a>
+ <div class="eyebrow">Optional multimedia · {asset.duration}</div>
+ <h1>{asset.title}</h1>
+ <p class="intro">Why faster coding does not necessarily mean faster delivery — and how systems thinking helps teams find the real constraint.</p>
+ <section class="media-player" aria-label="video overview">
+   <iframe src={asset.embed} title={asset.title} width="1280" height="720" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen aria-describedby="media-note"></iframe>
+   <div class="media-meta"><span>Module 1 study materials</span><span>{asset.duration}</span></div>
+   <p><a href={asset.watch} target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+   <p id="media-note">Optional enrichment: watching this video does not affect course progress, assessment or certificate eligibility. The video uses illustrative scenarios, not measured industry results.</p>
+   <p class="media-clarification"><strong>Clarification (around 4:18):</strong> The release-risk example assumes ten weeks. At a constant 10% incident probability per batch, 4 batches per week give 4 expected incidents and 12 batches per week give 12. These are expected values, not guaranteed counts.</p>
+ </section>
+ <section class="theory"><h2>Study notes</h2>
+  <p>These notes summarize the visual concepts; they are not a verbatim transcript.</p>
+  <ul class="media-notes">
+   <li><strong>Local versus global:</strong> increasing coding output while the delivery gateway remains constrained can accumulate unfinished work without equivalent delivery gains.</li>
+   <li><strong>Sociotechnical systems:</strong> the workflow, technology, operating rules and people jointly shape outcomes.</li>
+   <li><strong>Iceberg model:</strong> a checkout outage is an event; repeated Friday releases are a pattern; approval rules are a structure; beliefs about safety are mental models.</li>
+   <li><strong>Analysis and synthesis:</strong> optimizing one API is different from improving the complete customer journey, including serial handoffs.</li>
+   <li><strong>Learning organizations:</strong> test assumptions and measure demonstrated competence and outcomes rather than proxy activity such as runbook page views.</li>
+  </ul>
+  <h3>Reflect before returning to the labs</h3>
+  <ul class="media-notes"><li>Which rule or capacity limits your delivery system?</li><li>What observation would disprove your proposed intervention?</li><li>Which verified global outcomes would show that the system improved?</li></ul>
+  <div class="pager"><a href="/course/module-1/">Return to Foundations</a><a href="/">Try the AI productivity simulation</a></div>
+ </section>
+</main></body></html>

@@ -1,0 +1,28 @@
+import Debt from './Debt'
+
+<Debt client:load>
+  <article>
+    <p>A checkout team skips refactoring its payment adapters. Every integration adds another special case. Next sprint, engineers spend more time tracing regressions, leaving less time to simplify the code.</p>
+    <h3>Where the loop closes</h3>
+    <p>If managers cut cleanup whenever delivery slips, the growing backlog of fixes squeezes cleanup again. That decision creates a <a href="/glossary/#reinforcing">reinforcing loop</a>. The simulator lets you interrupt it with a protected budget.</p>
+    <p>Cleanup costs time immediately. The benefit arrives later, when the next change needs less rework. Even after per-sprint output recovers, the team still has to make up the initial shortfall.</p>
+    <div className="loopLab" id="causal-loops">
+      <h3>Draw the technical debt trap</h3>
+      <p>A <a href="/glossary/#cld">causal loop diagram</a> maps how changes in one variable influence another. Follow the arrows until you return to your starting point. Each arrow represents a hypothesis you can challenge.</p>
+      <a href="/studio/?lesson=technical-debt&amp;tool=1" className="lessonLink">Check signs and delays in the editor →</a>
+      <ol>
+        <li>In Nicky Case’s LOOPY, draw three circles for <strong>technical debt</strong>, <strong>rework hours</strong> and <strong>cleanup hours</strong>.</li>
+        <li>Connect debt to rework, rework to cleanup, and cleanup back to debt. Assume the team cuts cleanup first when rework rises.</li>
+        <li>Give each arrow a sign. Use + for a change in the same direction and − for the opposite direction.</li>
+        <li>Increase debt in play mode. Trace the effect around the loop. Then remove the link from rework to cleanup to represent protected cleanup time. The link editor reports whether the loop still closes.</li>
+      </ol>
+      <a className="lessonLink" href="https://ncase.me/loopy/v1.1/" target="_blank" rel="noopener noreferrer">Open LOOPY in a new tab ↗</a>
+      <details>
+        <summary>Check your reasoning</summary>
+        <p>Debt increases rework (+). Rework displaces cleanup (−). Cleanup reduces debt (−). The two negative links cancel, so the initial increase returns as pressure for more debt. This is a reinforcing loop (R). An odd number of negative links would give a balancing loop (B).</p>
+        <p>Protecting cleanup breaks this particular loop. Debt can still grow if new shortcuts accumulate faster than the team removes them. Mark a delayed effect with two short strokes across an arrow in a sketch. Here, cleaner code may save time only when the team next changes it.</p>
+        <p>A stock-and-flow diagram asks a different question. It would show outstanding debt as a stock, with new shortcuts flowing in and retired debt flowing out. Use the sprint simulation above to explore quantities and timing.</p>
+      </details>
+    </div>
+  </article>
+</Debt>

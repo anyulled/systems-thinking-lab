@@ -1,0 +1,35 @@
+.kata{--good:#097152;--warn:#955400;--bad:#b43236}
+.dark .kata{--good:#66dcba;--warn:#ffca76;--bad:#ff9c9c}
+.kata>.eyebrow{margin-top:0}
+.kata>.intro{margin:0 0 22px;color:var(--muted)}
+.kata .layout{grid-template-columns:minmax(0, .85fr) minmax(0,1.25fr);gap:22px}
+.kata .question{box-shadow:0 3px 12px #112c5508;border-radius:18px}
+.kata .scenario{background:linear-gradient(145deg,var(--wash),var(--paper) 85%);border-color:color-mix(in srgb,var(--blue) 14%,var(--line))}
+.kata .scenario .eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 20px}
+.kata .question h2{margin:0;line-height:1.23;font-size:clamp(21px,2vw,26px);letter-spacing:-.03em}
+.kata .scenario p{line-height:1.68;margin:14px 0 22px;color:var(--ink)}
+.kata .scenario .lessonLink{background:transparent;justify-content:start;padding:18px 0 0;border-top:1px solid var(--line);border-radius:0;color:var(--blue);font-size:15px;gap:9px}
+.kata .scenario .lessonLink:hover{text-decoration:underline}
+.kata .scenario .lessonLink svg:last-child{margin-left:auto}
+.kata .question small.saved{display:flex;align-items:center;gap:6px;color:var(--muted);margin:18px 0 0}
+.kata .decision-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.kata .decision-head span{border-radius:20px;padding:5px 11px;font-size:13px;font-weight:700;color:var(--blue);background:var(--wash)}
+.kata .decision p{color:var(--muted);line-height:1.5}
+.kata .answer{margin:10px 0;border:1px solid var(--line);border-radius:12px;transition:background .15s,border-color .15s}
+.kata .answer label.option{margin:0;background:transparent;border:0;padding:14px 16px;line-height:1.45;color:var(--ink);font-weight:600}
+.kata .answer:has(:checked),.kata .answer:has([data-state=checked]){background:var(--wash);border-color:var(--blue)}
+.kata .answer:not([data-result]):hover{border-color:var(--blue);background:color-mix(in srgb,var(--wash) 75%,transparent)}
+.kata .answer:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.kata .answer[data-result]{--tone:var(--muted);border-color:color-mix(in srgb,var(--tone) 50%,var(--line));background:color-mix(in srgb,var(--tone) 6%,var(--paper))}
+.kata .answer[data-result=correct]{--tone:var(--good)}
+.kata .answer[data-result=missed]{--tone:var(--warn)}
+.kata .answer[data-result=remove]{--tone:var(--bad)}
+.kata .answer[data-result] label{cursor:default}
+.kata .answer [data-slot=checkbox]:disabled{opacity:1}
+.kata .answer small{margin:-5px 16px 14px 47px;line-height:1.5;color:var(--muted);font-size:14px}
+.kata .answer b,.kata .decision [role=status]{color:var(--tone,var(--warn));font-weight:750}
+.kata .decision [data-ok=true]{--tone:var(--good)}
+.kata .decision .next{margin-top:10px;border-radius:11px}
+.kata .decision .back{display:flex;background:transparent;box-shadow:none}
+@media(max-width:900px){.kata .layout{grid-template-columns:1fr;gap:16px}.kata .scenario .eyebrow{margin-bottom:12px}}
+@media(max-width:480px){.kata .answer label.option{padding:12px;align-items:flex-start}.kata .answer small{margin-left:12px}.kata .answer [data-slot=checkbox]{margin-top:2px}}

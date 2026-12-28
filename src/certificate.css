@@ -1,0 +1,31 @@
+.cert-page{max-width:980px}
+.cert-page a{color:var(--blue)}
+.cert-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px;margin-bottom:26px}
+.cert-controls :is(h1,p,a){flex-basis:100%;margin:0}
+.cert-controls label{flex:1 1 270px;min-width:0}
+.cert-controls input{display:block;width:100%;height:46px;margin-top:7px;border-radius:10px;border:1px solid var(--muted);background:var(--paper);color:var(--ink);font:inherit;padding:12px;cursor:text}
+.cert-controls button[data-slot]{background:#2458df;color:white;height:46px;padding:0 20px;gap:10px}
+.cert-paper{container-type:inline-size;background:white;box-shadow:0 7px 28px #17263d16}
+.diploma{background:white;color:#142d50;position:relative;text-align:center;border:.65cqw solid #142d50;aspect-ratio:1.55;padding:5cqw 6cqw;font:1.8cqw 'DM Sans Variable',sans-serif}
+.diploma:before{content:'';position:absolute;inset:1cqw;border:.14cqw solid #a87b30;pointer-events:none}
+.diploma .issuer{display:flex;justify-content:center;align-items:center;gap:.8cqw;font-weight:800;letter-spacing:-.04em;font-size:2cqw}
+.issuer svg{color:#2458df;width:3cqw;height:3cqw}
+.diploma .cert-title{margin:2.5cqw 0 1.8cqw;font:5.7cqw/1.1 Georgia,serif;letter-spacing:-.035em;color:#142d50}
+.ornament{display:flex;justify-content:center;align-items:center;gap:.8cqw}
+.ornament:before,.ornament:after{content:'';width:12cqw;border-top:.12cqw solid #a87b30}
+.ornament i{width:.65cqw;height:.65cqw;transform:rotate(45deg);border:.15cqw solid #a87b30}
+.ornament i:nth-child(2){width:1cqw;height:1cqw;background:#a87b30}
+.recipient{display:grid;place-items:center;height:11.5cqw;overflow-wrap:anywhere;line-height:1.12;font-family:"Great Vibes",Georgia,serif;font-weight:400;color:#214eaa}
+.diploma strong{display:block;font: bold 3.35cqw Georgia,serif;margin:1.1cqw 0}
+.diploma .duration{font-size:1.65cqw;color:#425573;margin-top:.7cqw}
+.diploma .scope{color:#425573;font-size:1.65cqw}
+.diploma footer{position:absolute;inset:auto 7cqw 4cqw;display:grid;grid-template-columns:1fr 11cqw 1fr;gap:4cqw;align-items:center;font-size:1.65cqw;font-weight:650}
+.diploma footer span{border-top:.1cqw solid #a87b30;padding-top:1cqw}
+.diploma footer svg{width:100%;stroke:#a87b30;fill:none;stroke-width:.7}
+@page{size:landscape;margin:10mm}
+@media print{
+ html:root,body{background:white!important;color-scheme:light}
+ header,.cert-controls,.cert-paper[data-ready=false],body:has(.cert-paper) [role=dialog]{display:none!important}
+ main.cert-page{width:100%;max-width:none;padding:0;margin:0}
+ .cert-paper{width:min(100%,145vh);margin:auto;box-shadow:none;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
