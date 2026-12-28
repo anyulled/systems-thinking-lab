@@ -11,7 +11,7 @@ import Theory,{Aim,Guide} from "./Theory"
 import {useEffect,useState,type ReactNode} from 'react'
 import {ArrowRight,Lightbulb,RotateCcw,Check} from 'lucide-react'
 import Path,{debtKey} from './Path'
-import {forecast} from './debt'
+import {forecast} from './debt.ts'
 const initial={step:0,budget:20,start:1,sprint:1,pick:-1,answers:[] as number[],graded:false,done:false}
 const base=forecast(0)
 const predictions=['The cleanup team leads throughout','It falls behind, then pulls ahead','It never catches up']

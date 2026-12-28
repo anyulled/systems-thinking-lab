@@ -5,6 +5,7 @@
 .lessonArt figcaption,.traceFooter{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .lessonArt figcaption{font-size:14px;line-height:1.55;padding:12px 22px 16px;background:var(--artPaper)}
 .lessonArt figcaption button,.traceFooter button{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid var(--wire);border-radius:9px;padding:8px;color:var(--artInk);flex-shrink:0}
+.lessonArt figcaption button{min-width:44px;min-height:44px}
 .current{animation:advanceWire 1.25s linear infinite}
 @keyframes advanceWire{to{stroke-dashoffset:-32}}
 .still .current{animation-play-state:paused}

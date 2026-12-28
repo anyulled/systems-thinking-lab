@@ -208,4 +208,9 @@ for(const [slug,title,concept,related,source,intro,definition,decision,x,y,label
  const direction=other>base?'fall':other<base?'rise':'change'
  current.activity.options.splice(advanced.length%4,0,['With the second input fixed at '+y[1]+', raising '+x[0].toLowerCase()+' from '+x[1]+' to '+x[2]+' makes '+metric.toLowerCase()+' '+direction+'.',false,'The model moves from '+base+' to '+other+'. '+formula])
  current.note.goal='Test how '+concept.toLowerCase()+' affects this decision.'
+ if(slug==='sociotechnical'){
+  current.note.goal='Find out whether faster builds or more approvals would ship more changes.'
+  current.activity.ask='How many changes can ship today?'
+  current.activity.why='Each build needs one approval. With '+a[4]+' builds and '+b[4]+' approval slots, '+(a[4]-b[4])+' builds must wait.'
+ }
 }

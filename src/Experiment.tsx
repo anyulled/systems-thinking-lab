@@ -38,16 +38,28 @@ export default function Experiment({id}:{id:number}){
  const practice=advanced[id-14]?.practice||[]
  const initial={round:0,choice:-1,checked:false,step:0,pick:-1,settings:defaults,answers:[] as number[],graded:false,done:false}
  const restored=useRef(false)
+ const resultHeading=useRef<HTMLHeadingElement>(null)
+ const showResult=useRef(false)
  const [p,set]=useState(initial),[ready,init]=useState(false),[error,warn]=useState(false)
  const update=(patch:Partial<typeof p>)=>set(old=>({...old,...patch}))
  useEffect(()=>{try{const data=JSON.parse(localStorage.getItem(l.key)||'null')
  if(data&&Array.isArray(data.answers)&&data.settings?.length===2&&stages[data.step])update(data)}catch{warn(true)}init(true)},[])
  useEffect(()=>{if(ready)try{localStorage.setItem(l.key,JSON.stringify(p));if(restored.current)remember(l.key);restored.current=true}catch{warn(true)}},[ready,p])
  const {step,pick,settings,answers,graded,done}=p
+ useEffect(()=>{
+  if(step!==1||!showResult.current)return
+  showResult.current=false
+  resultHeading.current?.focus({preventScroll:true})
+  resultHeading.current?.scrollIntoView({block:'start'})
+ },[step])
  const q=practice[p.round]
  const values=m.run(settings[0],settings[1])
  const correct=c.options.every(([,yes],i)=>yes===answers.includes(i))
- const move=(n:number)=>{update({step:n});window.scrollTo(0,0)}
+ const move=(n:number)=>{
+  showResult.current=n===1
+  update({step:n})
+  if(n!==1)window.scrollTo(0,0)
+ }
  function advance(){
  if(step<3)move(step+1)
  else if(q){
@@ -57,15 +69,17 @@ export default function Experiment({id}:{id:number}){
  else update({graded:true,done:correct})
  }
  return <><Path/><main>
- <div className="meta"><b>Module {topic(id)+1}</b>{modules[topic(id)]} <span>/</span> {numbered(id)}{id>=coreLessonCount?' · Optional extension':''}</div>
+ <div className="meta"><b>Module {topic(id)+1}</b>{modules[topic(id)]} <span>/</span> {numbered(id)}</div>
  <h1>{l.title}</h1><p className="intro">{c.intro}</p>
  <Aim id={id}/><div className="layout" id="simulation">
  <Card className="lab">
- <div className="bar"><h2>{l.concept}</h2><Button className="reset" title="Reset parameters" aria-label="Reset parameters" onClick={()=>update({settings:defaults})}><RotateCcw size={18}/></Button></div>
+ <div className="bar"><h2>{l.slug==='sociotechnical'?<a href="/glossary/#sociotechnical">{l.concept}</a>:l.concept}</h2><Button className="reset" title="Reset parameters" aria-label="Reset parameters" onClick={()=>update({settings:defaults})}><RotateCcw size={18}/></Button></div>
  <Illustration id={id} settings={settings} values={values} predict={!step}/>
- {step>0&&<div className="knobs">{m.controls.map(([name,min,max,inc],i)=><label key={name}>{name}<output>{settings[i]}</output>
+ {step>0&&<div className="knobs" id="experiment-controls" tabIndex={-1}>{m.controls.map(([name,min,max,inc],i)=><label key={name}>{name}<output>{settings[i]}</output>
  <Slider aria-label={name} min={min} max={max} step={inc} value={[settings[i]]} onValueChange={([n])=>update({settings:settings.map((v,j)=>i===j?n:v)})}/>
- <span>{min} <span>{max}</span></span></label>)}</div>}
+ <span>{min} <span>{max}</span></span></label>)}
+ {step===1&&<a className="experiment-jump" href="#prediction-result">Check the result ↓</a>}
+ </div>}
  <div className="visual">
  {step===0?<><div className="eyebrow">Starting conditions</div>
  <div className="starting">{m.controls.map(([name,,,,v])=><div key={name}><strong>{v}</strong>{name}</div>)}</div>
@@ -83,7 +97,9 @@ export default function Experiment({id}:{id:number}){
  <div className="eyebrow">Step {step+1} of 4 · {stages[step]}</div>
  {step===0&&<><h2>Make a prediction</h2><p>{c.ask}</p>
  <Pick options={c.picks} pick={pick} choose={i=>update({pick:i})}/></>}
- {step===1&&<><h2>{pick===c.right?'You called it':'Check the result'}</h2><p>At the initial settings, the answer is <b>{c.picks[c.right]}</b>. {c.why}</p>
+ {step===1&&<><h2 ref={resultHeading} id="prediction-result" tabIndex={-1} className="result-heading">{pick===c.right?'You called it':'Check the result'}</h2>
+ <p role="status">{c.picks[pick]&&<>You predicted <b>{c.picks[pick]}</b>. </>}
+ {l.slug==='sociotechnical'?'The model shipped ':'At the initial settings, the answer is '}<b>{c.picks[c.right]}</b>. {c.why}</p>
  <Challenge id={id} settings={settings} values={values}/></>}
  {step===2&&<Guide id={id}/>}
  {step===3&&q&&<><h2>Practice · {p.round+1} of {practice.length}</h2><p>{q.ask}</p>

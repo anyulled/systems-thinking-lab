@@ -1,7 +1,7 @@
 ---
 import Theme from "../Theme.astro"
 import Path,{Course} from '../Path'
-import {lessons,coreLessonCount,modules} from '../catalog'
+import {coreLessonCount,modules} from '../catalog'
 import {coreHours} from '../learning'
 import {mediaForModule} from '../media'
 import '@fontsource-variable/dancing-script'
@@ -12,16 +12,10 @@ const moduleVideos=modules.slice(0,7).filter((_,i)=>mediaForModule(i).length).le
 ---
 <!DOCTYPE html>
 <html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Learning path · Systems Thinking Lab</title></head>
-<body><Path client:load/><main class="course-main"><div class="course-hero">
- <div class="hero-content"><div class="eyebrow">7 modules · {lessons.length} experiments · 1 architecture kata</div>
- <h1><span class="hero-script">Systems thinking</span><span class="hero-subtitle">for software teams</span></h1>
- <p class="intro">Start with a prediction, change the conditions and compare outcomes. Try the team decisions and revise your choices based on feedback.</p>
- <div class="hero-effort"><strong>{coreHours}</strong><span>Estimated core learning time · {coreLessonCount} core lessons, field review and architecture kata</span></div>
- </div>
- </div>
+<body><Path client:load/><main class="course-main">
 <Course client:load/>
 <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">
- <div class="roadmap-heading"><div><h2 id="roadmap-title">Learning roadmap</h2><p>What to complete and what to explore next.</p></div><div class="roadmap-effort"><strong>{coreHours}</strong><span>Estimated core effort</span></div></div>
+ <div class="roadmap-heading"><div><h2 id="roadmap-title">Learning roadmap</h2><p>Plan your core lessons and optional practice.</p></div><div class="roadmap-effort"><strong>{coreHours}</strong><span>Estimated core effort</span></div></div>
  <div class="roadmap-core">
   <h3>Certificate requirements</h3>
   <div class="roadmap-requirements">
@@ -32,7 +26,7 @@ const moduleVideos=modules.slice(0,7).filter((_,i)=>mediaForModule(i).length).le
   <details><summary>How the core workload is estimated</summary><p>14 foundational simulations × 15–20 minutes; 51 guided simulations × 18–23 minutes; field review 25–40 minutes; architecture kata 45–60 minutes. Total 1,198–1,553 minutes, rounded to 20–26 hours. This is a design estimate, not measured learner time.</p></details>
  </div>
  <div class="roadmap-enrichment">
-  <div class="roadmap-heading"><div><h3>Multimedia and theory</h3><p>Optional theoretical deep dives and video overviews are available in all seven modules. Further optional media are planned.</p></div><div class="roadmap-effort"><strong>{moduleVideos}/7</strong><span>Modules with video</span></div></div>
+  <div class="roadmap-heading"><div><h3>Multimedia and theory</h3><p>Optional theoretical deep dives and video overviews are available in all seven modules.</p></div><div class="roadmap-effort"><strong>{moduleVideos}/7</strong><span>Modules with video</span></div></div>
   <progress class="roadmap-progress" value={moduleVideos} max="7" aria-label="Modules with video"></progress>
   <a class="roadmap-status available" href="#learning-modules">Browse module videos and readings</a>
   <p class="roadmap-note">Optional extensions, diagnostic, theoretical deep dives and multimedia do not affect core progress, scores or certificate eligibility.</p>

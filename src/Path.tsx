@@ -18,7 +18,7 @@ export function Reading({index}:{index:number}){
  {index===5&&<a href="https://cynefin.io/index.php/Cynefin_Dynamics" target="_blank" rel="noreferrer">Cynefin · Probes and transitions ↗</a>}
  <a href={lessons[tracks[[0,1,2,3,4,5,6,2,3,6][index]][0]].href+"#practice"}>Try a decision with feedback →</a></div>
 }
-import {activities,numbered,readProgress} from './learning'
+import {activities,coreWorkload,numbered,readProgress} from './learning'
 import {Button} from './ui/button'
 import {Progress} from './ui/progress'
 import {Card} from './ui/card'
@@ -44,33 +44,61 @@ function ModuleIndex({p,compact=false}:{p:ReturnType<typeof readProgress>;compac
 }
 export function Course({compact=false}){
  const p=useCourseProgress(),target=activities[p.next]
- return <><Card className="dashboard course-dashboard">
+ const hasProgress=p.active.some(Boolean)||p.done.some(Boolean)
+ const action=p.active[p.next]?'Resume':p.done[p.next]?'View results':p.count?'Continue':'Start'
+ const firstExperiment=coreWorkload[0]
+ return <>
+ {!compact&&<div className="course-hero">
+  <h1><span className="hero-script">Systems thinking</span><span className="hero-subtitle">for software teams</span></h1>
+  <div className="course-opening">
+   <h2>{target.title}</h2>
+   {!hasProgress&&<p>Predict how many changes will ship when builds outpace approvals. Then test your prediction.</p>}
+   <a className="course-action" href={target.href} aria-label={(hasProgress?action:'Start experiment')+' · '+target.title}>
+    {hasProgress?action:'Start experiment'} <ChevronRight size={18} aria-hidden="true"/>
+   </a>
+   {!hasProgress&&<span className="course-duration">{firstExperiment.min}–{firstExperiment.max} min</span>}
+  </div>
+ </div>}
+ {(compact||hasProgress)&&<Card className="dashboard course-dashboard">
  <div className="between"><b>{p.count} of {coreLessonCount} core lessons complete</b><strong>{Math.round(p.count*100/coreLessonCount)}%</strong></div>
  <Progress aria-label="Course progress" value={p.count*100/coreLessonCount}/>
  <small>{p.active.slice(0,lessons.length).filter(Boolean).length} in progress · {coreTracks.filter(ids=>ids.every(id=>p.done[id])).length} of {tracks.length} core modules complete · {p.extensionCount} of {lessons.length-coreLessonCount} extensions complete</small>
- <Button asChild className="next"><a href={target.href}>{p.active[p.next]?'Resume':p.done[p.next]?'View results':p.count?'Continue':'Start'} · {target.title}</a></Button>
- </Card>
+ {compact&&<Button asChild className="next"><a href={target.href}>{action} · {target.title}</a></Button>}
+ </Card>}
  {!compact&&<h2 className="module-index-heading" id="learning-modules">Learning modules</h2>}
  <ModuleIndex p={p} compact={compact}/>
- {!compact&&<div className="course-tools"><h2>Practice and assessment</h2><div className="course-tools-grid">
+ {!compact&&<div className="course-tools">
+ <h2>Practice and assessment</h2>
+ <h3>Required for the certificate</h3>
+ <div className="course-tools-grid">
+ <AssessmentLink p={p} index={lessons.length+1}/>
+ <a className="lessonLink" href="/kata/">Final architecture kata <small>{p.done.at(-1)?"View record":p.active.at(-1)?"Resume":"6 decisions"}</small></a>
+ </div>
+ <h3>Optional practice</h3>
+ <div className="course-tools-grid optional-practice">
+ <AssessmentLink p={p} index={lessons.length}/>
  <a className="lessonLink" href="/studio/">Simulation studio <small>Explore models</small></a>
  <a className="lessonLink" href="/dynamics/">Dynamics lab <small>Predict and validate</small></a>
  <a className="lessonLink" href="/transformation/">Transformation kata <small>Eight decisions</small></a>
- {activities.slice(lessons.length,lessons.length+2).map(({href},i)=>{
- const s=p.states[i+lessons.length]
- return <a className="lessonLink" href={href} key={href}><span>{i?'Field review':'Diagnostic'}<small>{p.done[i+lessons.length]?s.results.filter(Boolean).length+' / 10 correct':p.active[i+lessons.length]?'Resume question '+(s.index+1):'10 questions'}</small></span></a>
- })}
- <a className="lessonLink" href="/kata/">Final architecture kata <small>{p.done.at(-1)?"View record":p.active.at(-1)?"Resume":"6 decisions"}</small></a>
  <a className="lessonLink" href="/cross-module/">Cross-module exercises <small>7 optional scenarios</small></a>
+ </div>
+ <h3>Certificate resources</h3>
+ <div className="course-tools-grid">
  <a className="lessonLink" href="/course/#roadmap">Learning roadmap <small>Core requirements</small></a>
- </div><div className="course-capstone"><AwardLink showLocked/></div></div>}
+ <AwardLink showLocked/>
+ </div></div>}
  </> 
+}
+function AssessmentLink({p,index}:{p:ReturnType<typeof readProgress>,index:number}){
+ const {href,title}=activities[index],s=p.states[index]
+ const status=p.done[index]?s.results.filter(Boolean).length+' / 10 correct':p.active[index]?'Resume question '+(s.index+1):'10 questions'
+ return <a className="lessonLink" href={href}>{title}<small>{status}</small></a>
 }
 export function ModuleContent({index}:{index:number}){
  const p=useCourseProgress(),ids=coreTracks[index],count=ids.filter(id=>p.done[id]).length
  const renderLesson=(id:number)=>{
  const {href,title,concept}=lessons[id]
- return <a className="lessonLink" href={href} key={href}><span><small>{numbered(id)}{id>=coreLessonCount?' · Optional extension':''}</small>{title}<small>{concept}</small></span><small>{p.done[id]?'✓ Complete':p.active[id]?'Step '+(p.states[id].step+1):'Start'}</small></a>
+ return <a className="lessonLink" href={href} key={href}><span><small>{numbered(id)}</small>{title}<small>{concept}</small></span><small>{p.done[id]?'✓ Complete':p.active[id]?'Step '+(p.states[id].step+1):'Start'}</small></a>
  }
  return <><Card className="module-progress"><div className="between"><b>{count} of {ids.length} core lessons complete</b><strong>{Math.round(count/ids.length*100)}%</strong></div><Progress aria-label="Module progress" value={count/ids.length*100}/></Card>
  <div className="module-detail-grid"><div>

@@ -44,6 +44,7 @@ export function Challenge({id,settings,values}:{id:number,settings:number[],valu
  const i=m.labels.findIndex((_,i)=>Math.abs(test[i]-sample[i])>.01)
  const goal=+test[i].toFixed(2),now=+values[i].toFixed(2)
  return <div className="hint"><b>Slider challenge</b><p>Set {m.labels[i].toLowerCase()} to {goal}. Adjust either control.</p>
+ <a className="experiment-jump" href="#experiment-controls">Adjust the sliders ↑</a>
  <div role="status">{now===goal?'Target reached. ':now<goal?'Below target. ':'Above target. '}{m.labels[i]} = {now} at {a[0].toLowerCase()} {settings[0]} and {b[0].toLowerCase()} {settings[1]}.</div>
  <details><summary>Model hint</summary>{m.formula}</details></div>
 }

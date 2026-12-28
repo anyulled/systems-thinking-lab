@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {questions} from './diagnostic'
+import {questions} from './diagnostic.ts'
 import {checkKey,remember} from './learning'
 import {modules,firstLesson} from './catalog'
 import {Pick} from './Choices'

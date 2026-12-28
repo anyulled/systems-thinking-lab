@@ -19,7 +19,7 @@ export function readProgress(storage:Pick<Storage,'getItem'>){
  return {passed,done,active,next,states,count:done.slice(0,coreLessonCount).filter(Boolean).length,extensionCount:done.slice(coreLessonCount,lessons.length).filter(Boolean).length}
 }
 export function remember(key:string){localStorage.setItem(lastKey,key);window.dispatchEvent(new Event('progress-saved'))}
-export const numbered=(id:number)=>'Lesson '+(order.indexOf(id)+1)+' of '+lessons.length
+export const numbered=(id:number)=>'Experiment '+(order.indexOf(id)+1)+' of '+lessons.length+' · '+(id<coreLessonCount?'Core lesson':'Optional extension')
 
 export const awardKey='systems-lab:certificate:v1'
 export function eligible(p:ReturnType<typeof readProgress>){
