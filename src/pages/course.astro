@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path,{Course} from '../Path'
 import {coreLessonCount,modules} from '../catalog'
 import {coreHours} from '../learning'
@@ -11,7 +11,10 @@ import '../style.css'
 const moduleVideos=modules.slice(0,7).filter((_,i)=>mediaForModule(i).length).length
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Learning path · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Systems Thinking for Software Teams"
+  description="Practice systems thinking in 65 interactive lessons. Model software delivery, explore feedback loops and test architecture decisions in Systems Thinking Lab." course/>
+</head>
 <body><Path client:load/><main class="course-main">
 <Course client:load/>
 <section class="roadmap" id="roadmap" aria-labelledby="roadmap-title">

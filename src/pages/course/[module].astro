@@ -1,5 +1,5 @@
 ---
-import Theme from '../../Theme.astro'
+import Head from '../../Head.astro'
 import Path,{ModuleContent} from '../../Path'
 import {modules,coreTracks,extensionTracks} from '../../catalog'
 import {moduleHref,moduleIntroductions} from '../../module-info'
@@ -12,7 +12,10 @@ export function getStaticPaths(){
 const {name,index}=Astro.props
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{name} · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title={name}
+  description={moduleIntroductions[index]}/>
+</head>
 <body><Path client:load/><main class="module-page">
  <a class="back" href="/course/">All modules</a>
  <div class="eyebrow">Module {index+1} of 7 · {coreTracks[index].length} core lessons · {extensionTracks[index].length} optional extensions</div>

@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Studio from "../Studio"
 import '@fontsource-variable/manrope'
@@ -7,5 +7,8 @@ import '@fontsource-variable/dm-sans'
 import '../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Simulation studio · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Simulation studio"
+  description="Compare software delivery scenarios, experiment with queues and map dependencies between services and teams in the simulation studio."/>
+</head>
 <body><Path client:load/><Studio client:only="react"/></body></html>

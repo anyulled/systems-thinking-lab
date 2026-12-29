@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Transformation from "../Transformation"
 import '@fontsource-variable/manrope'
@@ -8,5 +8,8 @@ import '../style.css'
 import '../kata.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Transformation · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Transformation kata"
+  description="Lead a team with 80 services on one release train. Make eight decisions to shorten delivery time while protecting reliability."/>
+</head>
 <body><Path client:load/><Transformation client:load/></body></html>

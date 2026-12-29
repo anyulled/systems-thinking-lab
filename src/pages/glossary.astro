@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Glossary from "../Glossary"
 import '@fontsource-variable/manrope'
@@ -7,5 +7,8 @@ import '@fontsource-variable/dm-sans'
 import '../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Glossary · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Systems thinking glossary"
+  description="Search definitions and software examples for stocks, flows, feedback loops, system boundaries and other systems thinking concepts."/>
+</head>
 <body><Path client:load/><Glossary client:load/></body></html>

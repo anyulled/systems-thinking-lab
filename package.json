@@ -10,6 +10,7 @@
   "dependencies": {
     "@astrojs/mdx": "latest",
     "@astrojs/react": "latest",
+    "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/dancing-script": "^6.0.1",
     "@fontsource-variable/dm-sans": "latest",
     "@fontsource-variable/manrope": "latest",

@@ -1,5 +1,5 @@
 ---
-import Theme from '../Theme.astro'
+import Head from '../Head.astro'
 import Path from '../Path'
 import Certificate from '../Certificate'
 import '@fontsource-variable/manrope'
@@ -9,5 +9,8 @@ import '@fontsource/great-vibes/400.css'
 import '../certificate.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Certificate of completion · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Certificate of completion"
+  description="Check your progress toward the Systems Thinking Lab certificate and personalize your completion record." noindex/>
+</head>
 <body><Path client:load/><Certificate client:load/></body></html>

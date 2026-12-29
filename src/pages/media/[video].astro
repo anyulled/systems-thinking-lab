@@ -1,5 +1,5 @@
 ---
-import Theme from '../../Theme.astro'
+import Head from '../../Head.astro'
 import Path from '../../Path'
 import {moduleMedia} from '../../media'
 import {modules} from '../../catalog'
@@ -13,7 +13,10 @@ const {asset}=Astro.props
 const returnLink='/course/module-'+(asset.module+1)+'/'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title={asset.title + " · Optional video"}
+  description={asset.reflection}/>
+</head>
 <body><Path client:load/><main class="media-page">
  <a class="back" href={returnLink}>Module {asset.module+1} · {modules[asset.module]}</a>
  <div class="eyebrow">Optional multimedia · {asset.duration}</div>

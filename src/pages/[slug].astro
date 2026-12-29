@@ -1,6 +1,7 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Experiment from '../Experiment'
+import {cases} from '../cases'
 import {lessons} from '../catalog'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/dm-sans'
@@ -11,5 +12,8 @@ export function getStaticPaths(){
 const {id}=Astro.props
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{lessons[id].title} · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title={lessons[id].title}
+  description={cases[lessons[id].slug].intro}/>
+</head>
 <body><Experiment client:load id={id}/></body></html>

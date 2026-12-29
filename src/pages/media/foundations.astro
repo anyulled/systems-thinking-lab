@@ -1,5 +1,5 @@
 ---
-import Theme from '../../Theme.astro'
+import Head from '../../Head.astro'
 import Path from '../../Path'
 import {moduleMedia} from '../../media'
 import '@fontsource-variable/manrope'
@@ -8,7 +8,10 @@ import '../../style.css'
 const asset=moduleMedia[0]
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title={asset.title + " · Optional video"}
+  description="Explore why faster coding can leave software delivery unchanged in this video about the AI productivity paradox."/>
+</head>
 <body><Path client:load/><main class="media-page">
  <a class="back" href="/course/module-1/">Module 1 · Foundations</a>
  <div class="eyebrow">Optional multimedia · {asset.duration}</div>

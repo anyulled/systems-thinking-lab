@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Diagnostic from "../Diagnostic.tsx"
 import '@fontsource-variable/manrope'
@@ -7,5 +7,8 @@ import '@fontsource-variable/dm-sans'
 import '../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Starting assessment · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Systems thinking diagnostic"
+  description="Answer ten questions about software delivery, feedback loops and team decisions to find a starting point for your systems thinking practice."/>
+</head>
 <body><Path client:load/><Diagnostic client:load/></body></html>

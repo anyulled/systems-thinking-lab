@@ -1,0 +1,52 @@
+---
+import Theme from './Theme.astro'
+
+interface Props {
+  title: string
+  description: string
+  course?: boolean
+  noindex?: boolean
+}
+
+const {title, description, course, noindex} = Astro.props
+const siteName = 'Systems Thinking Lab'
+const pageTitle = title + ' · ' + siteName
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const image = new URL('/social-preview.png', Astro.site).href
+const imageAlt = 'Systems thinking for software teams. With 16 builds and 10 approvals, how many changes ship?'
+const courseData = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: title,
+  description,
+  url: canonical,
+  image,
+  inLanguage: 'en',
+  provider: {'@type': 'Organization', name: siteName, url: canonical}
+}
+---
+<Theme/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+{noindex && <meta name="robots" content="noindex,follow"/>}
+<link rel="canonical" href={canonical}/>
+<link rel="icon" href="/favicon.ico"/>
+<link rel="sitemap" href="/sitemap-index.xml"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content={siteName}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:image" content={image}/>
+<meta property="og:image:type" content="image/png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content={imageAlt}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={description}/>
+<meta name="twitter:image" content={image}/>
+<meta name="twitter:image:alt" content={imageAlt}/>
+{course && <script type="application/ld+json" set:html={JSON.stringify(courseData).replaceAll('<', '\\u003c')}/>}

@@ -1,5 +1,5 @@
 ---
-import Theme from '../Theme.astro'
+import Head from '../Head.astro'
 import Path from '../Path'
 import CrossModule from '../CrossModule'
 import '@fontsource-variable/manrope'
@@ -7,7 +7,10 @@ import '@fontsource-variable/dm-sans'
 import '../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Cross-module exercises · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Cross-module exercises"
+  description="Practice systems thinking across seven software engineering scenarios, with immediate feedback on each decision."/>
+</head>
 <body><Path client:load/><main>
  <a class="back" href="/course/">Course dashboard</a>
  <div class="eyebrow">Optional practice · 7 scenarios</div>

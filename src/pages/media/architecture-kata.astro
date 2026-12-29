@@ -1,5 +1,5 @@
 ---
-import Theme from '../../Theme.astro'
+import Head from '../../Head.astro'
 import Path from '../../Path'
 import {kataMedia as asset} from '../../media'
 import '@fontsource-variable/manrope'
@@ -7,7 +7,10 @@ import '@fontsource-variable/dm-sans'
 import '../../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>{asset.title} · Optional video · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title={asset.title + " · Optional video"}
+  description="Prepare for the checkout architecture kata with a video on system diagnosis, architectural trade-offs and organizational learning."/>
+</head>
 <body><Path client:load/><main class="media-page">
  <a class="back" href="/kata/">Final architecture kata</a>
  <div class="eyebrow">Optional preparation · {asset.duration}</div>

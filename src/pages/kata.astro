@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Kata from "../Kata.tsx"
 import '@fontsource-variable/manrope'
@@ -8,5 +8,8 @@ import '../style.css'
 import '../kata.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Architecture kata · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Architecture kata"
+  description="Can checkout survive peak season? Make six architecture decisions about capacity, reliability and migration in the final Systems Thinking Lab exercise."/>
+</head>
 <body><Path client:load/><Kata client:load/></body></html>

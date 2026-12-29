@@ -1,5 +1,5 @@
 ---
-import Theme from "../Theme.astro"
+import Head from "../Head.astro"
 import Path from '../Path'
 import Review from "../Review.tsx"
 import '@fontsource-variable/manrope'
@@ -7,5 +7,8 @@ import '@fontsource-variable/dm-sans'
 import '../style.css'
 ---
 <!DOCTYPE html>
-<html lang="en"><head><Theme/><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Field review · Systems Thinking Lab</title></head>
+<html lang="en"><head>
+ <Head title="Field review"
+  description="Test your understanding of systems thinking with ten engineering scenarios. Score at least eight correct answers toward the course certificate."/>
+</head>
 <body><Path client:load/><Review client:load/></body></html>
