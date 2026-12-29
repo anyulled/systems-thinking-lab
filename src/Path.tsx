@@ -37,18 +37,37 @@ function StorageWarning(){
  return <p className="storage-warning" role="alert">Browser storage is unavailable. Allow site data in your browser settings and reload to see saved progress.</p>
 }
 function ModuleIndex({p,compact=false,lessonId}:{p:ReturnType<typeof readProgress>;compact?:boolean;lessonId?:number}){
- return <div className={compact?'module-index compact-index':'module-index'}>{modules.slice(0,7).map((name,i)=>{
+ const currentModule=tracks.findIndex(ids=>ids.includes(lessonId??p.next))
+ function moduleCard(i:number){
+ const name=modules[i]
  const ids=coreTracks[i],count=ids.filter(id=>p.done[id]).length
  const active=tracks[i].includes(p.next)&&p.active[p.next]?p.next:tracks[i].find(id=>p.active[id])
- const current=tracks[i].includes(lessonId??p.next)
+ const current=i===currentModule
  return <a className="module-index-card" href={moduleHref(i)} key={name} id={compact?undefined:'module-'+(i+1)} aria-current={current?'true':undefined}>
  <div className="module-index-copy"><small>Module {i+1}{current?(lessonId!==undefined?' · Current module':' · Up next'):''}</small><h3>{name}</h3>
  {!compact&&<p>{moduleOutcomes[i]}</p>}
  {active!==undefined&&<p className="module-active">In progress · {lessons[active].title} · Step {p.states[active].step+1} of 4</p>}
- {!p.storageUnavailable&&<><div className="module-index-status"><span>{count}/{ids.length} core lessons</span>{!compact&&<span>{extensionTracks[i].length} extensions · {mediaForModule(i).length} video</span>}</div>
+ {!p.storageUnavailable&&(count>0||active!==undefined)&&<><div className="module-index-status"><span>{count}/{ids.length} core lessons complete</span></div>
  <Progress aria-label={name+' progress'} value={count/ids.length*100}/></>}</div>
  <ChevronRight className="module-chevron" size={20} aria-hidden="true"/>
- </a>})}</div>
+ </a>
+ }
+ if(compact)return <div className="module-index compact-index">{tracks.map((_,i)=>moduleCard(i))}</div>
+ const groups=[
+  {title:'Understand systems and their boundaries',indices:[0,1]},
+  {title:'Diagnose problems and model feedback',indices:[2,3]},
+  {title:'Design and test changes',indices:[4,5,6]}
+ ]
+ return <div className="module-index">
+ {currentModule>=0&&moduleCard(currentModule)}
+ {groups.map(({title,indices})=>{
+  const remaining=indices.filter(i=>i!==currentModule)
+  return <details key={title} className="module-group" open={remaining.some(i=>tracks[i].some(id=>p.active[id]))}>
+   <summary>{title} · {remaining.length} {remaining.length===1?'module':'modules'}</summary>
+   <div className="module-group-list">{remaining.map(moduleCard)}</div>
+  </details>
+ })}
+ </div>
 }
 export function Course({compact=false,lessonId}:{compact?:boolean;lessonId?:number}){
  const p=useCourseProgress(),target=activities[p.next]

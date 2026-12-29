@@ -30,7 +30,10 @@ function Quick({item,id}:{item:readonly string[],id:number}){
 }
 export function SignCheck({id}:{id:number}){
  const m=mechanisms[id],i=id%m[3].length,positive=m[3][i]==='+'
- return <Quick id={Math.floor(id/2)} item={['In this diagram, if '+m[i].toLowerCase()+' increases, which direction does it push '+m[(i+1)%3].toLowerCase()+'?',positive?'Up':'Down',positive?'Down':'Up',(positive?'The positive link preserves direction. ':'The negative link reverses direction. ')+m[4]]}/>
+ const source=m[i],target=m[(i+1)%3]
+ const ask='How does an increase in '+source.toLowerCase()+' affect '+target.toLowerCase()+'?'
+ return <><div className="causal-link"><b>{source}</b><span aria-hidden="true">→</span><b>{target}</b></div>
+ <Quick id={Math.floor(id/2)} item={[ask,positive?'Up':'Down',positive?'Down':'Up',(positive?'The two move in the same direction. ':'The two move in opposite directions. ')+m[4]]}/></>
 }
 export function Decision({id}:{id:number}){
  const t=advanced[id-14]?.practice[2]
@@ -40,15 +43,17 @@ export function Decision({id}:{id:number}){
 export function sliderChallenge(id:number,values:number[]){
  const m=models[lessons[id].slug], [a,b]=m.controls
  const sample=m.run(a[4],b[4])
- const test=[[a[2],b[4]],[a[1],b[4]],[a[4],b[2]],[a[4],b[1]],[a[2],b[2]],[a[1],b[1]]].map(([x,y])=>m.run(x,y)).find(v=>v.some((n,i)=>i<3&&Math.abs(n-sample[i])>.01))!
+ const inputs=[[a[2],b[4]],[a[1],b[4]],[a[4],b[2]],[a[4],b[1]],[a[2],b[2]],[a[1],b[1]]]
+ const example=inputs.find(([x,y])=>m.run(x,y).some((n,i)=>i<3&&Math.abs(n-sample[i])>.01))!
+ const test=m.run(example[0],example[1])
  const i=m.labels.findIndex((_,i)=>Math.abs(test[i]-sample[i])>.01)
  const goal=+test[i].toFixed(2),now=+values[i].toFixed(2)
- return {m,label:m.labels[i],goal,now}
+ return {m,label:m.labels[i],goal,now,example}
 }
 export function Challenge({challenge,settings}:{challenge:ReturnType<typeof sliderChallenge>,settings:number[]}){
- const {m,label,goal,now}=challenge
+ const {m,label,goal,now,example}=challenge
  const [a,b]=m.controls
- return <div className="hint"><b>Slider challenge</b><p>Set {label.toLowerCase()} to {goal}. Adjust either control.</p>
+ return <div className="hint"><b>Slider challenge</b><p>Set {label.toLowerCase()} to {goal}. Try {a[0].toLowerCase()} at {example[0]} and {b[0].toLowerCase()} at {example[1]}.</p>
  <a className="experiment-jump" href="#experiment-controls">Adjust the sliders ↑</a>
  <div role="status">{now===goal?'Target reached. ':now<goal?'Below target. ':'Above target. '}{label} = {now} at {a[0].toLowerCase()} {settings[0]} and {b[0].toLowerCase()} {settings[1]}.</div>
  <details><summary>Model hint</summary>{m.formula}</details></div>

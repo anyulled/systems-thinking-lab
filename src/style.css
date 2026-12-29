@@ -82,8 +82,7 @@ dialog section h2{font-size:17px}
 .compare{display:grid;grid-template-columns:1fr 20% 20%;font-size:15px;align-items:center}
 .compare>*+*{text-align:right}.compare b{color:#164bc8;font-size:20px}
 .visual>.compare{color:#55637b;font-size:13px;font-weight:bold;margin:8px 0}
-.measure{margin:14px 0 22px}.meter{height:9px;position:relative;background:#e1e6f0;margin-top:9px;border-radius:8px}
-.meter div{height:100%;background:#5984ed;border-radius:8px}.meter i{position:absolute;height:15px;width:3px;top:-3px;background:#1f3554}
+.measure{margin:8px 0}
 .plot{width:100%;font-size:16px;fill:#223850;font-weight:650}
 .pager{display:flex;justify-content:space-between;margin-top:26px;gap:12px}.pager a:last-child{flex:none}
 .back{margin:12px auto 0;border:none;padding:6px}
@@ -105,6 +104,16 @@ details[open] summary:after{content:'−'}
 .first-prediction .lessonArt figcaption{position:absolute;right:6px;top:3px;padding:0;background:transparent}
 .first-prediction .lessonArt figcaption button{border:0}
 .prediction-theory{max-width:none}
+.prediction-theory summary,.aim-links a,.pager a,.question .library{display:inline-flex;align-items:center;min-height:44px}
+.question .causal-link{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px 12px;margin:14px 0;background:var(--wash);border-radius:12px;text-align:center;line-height:1.35}
+.causal-link span{color:var(--blue);font-size:22px}
+.delivery-trials h3{font-size:18px;font-weight:750}
+.delivery-trials button{width:100%;min-height:48px;justify-content:space-between;margin:8px 0;text-align:left}
+.delivery-trials button span{font-size:14px;color:var(--blue);white-space:nowrap}
+.delivery-trials button[aria-pressed=true]{background:var(--wash);border-color:var(--blue)}
+.delivery-trials p[role=status]{color:var(--ink);font-weight:650}
+.delivery-trials p{margin:8px 0 12px}
+.lab .measure+.measure{border-top:1px solid var(--line);padding-top:8px}
 .reset-sliders{margin-bottom:14px}
 .first-prediction .lessonArt figcaption span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:980px){
@@ -209,7 +218,7 @@ html.dark{color-scheme:dark;--paper:#172334;--ink:#eef4ff;--line:#36465c;--blue:
 .dark :is(.hint,.lessonLink,.visual,.chart,.allocation,.bar span,.meta b,.theory dl div,.reading p){background:var(--wash);color:var(--ink)}
 .dark :is(a,.library,summary svg,.back,.glink,.eyebrow,.meta b,.compare b){color:var(--blue)}
 .dark .brand,.dark .dashboard .next{color:var(--ink)}
-.dark .plot{fill:var(--ink)}.dark .meter i{background:white}
+.dark .plot{fill:var(--ink)}
 .dark .metrics div:last-child strong{color:#69ddbc}
 .dark .columns button{background:transparent}.dark .columns button[aria-pressed=true]{background:#8eb4ff24}
 .dark .starting div,.dark .starting div+div{background:var(--paper);color:var(--ink)}
@@ -337,17 +346,21 @@ a.lessonLink.award-link{gap:12px;border:1px solid var(--line)}
 }
 .course-dashboard{margin:20px 0 30px}
 .module-index-heading,.course-tools h2{margin-bottom:14px;font-size:26px}
-.module-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module-index{display:grid;grid-template-columns:1fr;gap:12px}
+.module-group{max-width:none;margin:0}
+.module-group summary{min-height:48px;color:var(--ink);font-size:16px;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);text-wrap:balance}
+.module-group-list{display:grid;gap:12px;margin:12px 0}
 .module-index-card{display:flex;align-items:center;gap:14px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);scroll-margin-top:16px;transition:border-color .15s,background .15s}
 .module-index-card:hover{border-color:var(--blue);background:var(--wash)}
 .module-index-card:target{border-color:var(--blue)}
-.module-index-card[aria-current]{background:var(--wash);border-color:var(--blue)}
+.module-index-card[aria-current]{background:var(--wash);border-color:var(--blue);grid-column:1/-1}
 .module-index-card[aria-current] small{color:var(--blue);font-weight:700}
 .storage-warning{margin:12px 0;padding:14px;background:var(--wash);color:var(--ink);border-radius:12px}
 .module-index-copy{flex:1;min-width:0}
 .module-index-copy>small{font-size:12px;color:var(--muted)}
 .module-index-copy h3{margin:3px 0 6px;font:800 18px/1.26 'Manrope Variable',sans-serif;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
-.module-index-copy p{font-size:14px;line-height:1.4;color:var(--muted);margin:0 0 12px;text-wrap:balance}
+.module-index-copy p{font-size:14px;line-height:1.4;color:var(--muted);margin:0;text-wrap:balance}
+.module-index-copy p+.module-active,.module-index-copy p+.module-index-status{margin-top:10px}
 .module-index-copy .module-active{color:var(--blue);font-weight:650}
 .module-index-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:12px;color:var(--muted);margin-bottom:7px}
 .module-chevron{flex-shrink:0;color:var(--muted)}
@@ -382,7 +395,6 @@ a.lessonLink.award-link{gap:12px;border:1px solid var(--line)}
 .media-copy strong{color:var(--ink)}
 .module-pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:15px 0}
 .module-pager a{color:var(--blue);font-weight:650;text-decoration:none}
-@media(min-width:981px){.module-index-card:last-child:nth-child(odd){grid-column:span 2}}
 @media(max-width:980px){.course-main{max-width:900px}.module-index{grid-template-columns:1fr}.course-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.module-detail-grid{grid-template-columns:1fr}.module-detail-grid aside{grid-row:auto}.module-detail-panel .media-thumbnail{max-width:480px}.module-index-card{padding:12px;gap:10px}.module-index-copy h3{font-size:17px}.module-index-copy p{font-size:13px}.course-hero{padding:26px}.hero-script{font-size:clamp(44px,9vw,66px)}.course-main{padding-top:20px}.module-detail-panel .reading blockquote{font-size:19px}}
 @media(max-width:400px){.module-index-card{gap:9px}.module-chevron{width:14px}.module-index-copy h3{font-size:16px}.course-tools-grid{grid-template-columns:1fr}}

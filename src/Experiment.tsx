@@ -36,7 +36,7 @@ export default function Experiment({id}:{id:number}){
  const nextCore=order.slice(order.indexOf(id)+1).find(i=>i<coreLessonCount)
  const defaults=m.controls.map(t=>t[4]),baseline=m.run(defaults[0],defaults[1])
  const practice=advanced[id-14]?.practice||[]
- const initial={round:0,choice:-1,checked:false,step:0,pick:-1,settings:defaults,answers:[] as number[],graded:false,done:false}
+ const initial={round:0,choice:-1,checked:false,step:0,pick:-1,settings:defaults,answers:[] as number[],graded:false,done:false,trials:[] as number[]}
  const restored=useRef(false)
  const stepHeading=useRef<HTMLHeadingElement>(null)
  const focusStep=useRef(false)
@@ -54,7 +54,18 @@ export default function Experiment({id}:{id:number}){
  },[step,p.round,done])
  const q=practice[p.round]
  const values=step===0?baseline:m.run(settings[0],settings[1])
- const challenge=step===1?sliderChallenge(id,values):null
+ const compareDelivery=l.slug==='sociotechnical'&&step===1
+ const challenge=step===1&&!compareDelivery?sliderChallenge(id,values):null
+ const trials=compareDelivery?m.controls.map(([name,,max],i)=>{
+  const inputs=defaults.map((value,j)=>i===j?max:value)
+  return {name,max,inputs,shipped:m.run(inputs[0],inputs[1])[0]}
+ }):[]
+ const compared=trials.every((_,i)=>p.trials.includes(i))
+ function changeSettings(inputs:number[]){
+  const trial=trials.findIndex(t=>t.inputs.every((value,i)=>value===inputs[i]))
+  const record=compareDelivery&&trial>=0&&!p.trials.includes(trial)
+  update({settings:inputs,trials:record?[...p.trials,trial]:p.trials})
+ }
  const correct=c.options.every(([,yes],i)=>yes===answers.includes(i))
  const move=(n:number)=>{
   focusStep.current=true
@@ -78,7 +89,7 @@ export default function Experiment({id}:{id:number}){
  return <><Path lessonId={id}/><main className={firstPrediction?'first-prediction':undefined}>
  <div className="meta"><b>Module {topic(id)+1}</b>{modules[topic(id)]} <span>/</span> {numbered(id)}</div>
  <h1>{l.title}</h1><p className="intro">{firstPrediction?'Each build needs one approval.':c.intro}</p>
- {!firstPrediction&&<Aim id={id}/>}<div className="layout" id="simulation">
+ {!firstPrediction&&<Aim id={id} showTheory={step!==2}/>}<div className="layout" id="simulation">
  <Card className="lab">
  <div className="bar"><h2>{l.slug==='sociotechnical'?<a href="/glossary/#sociotechnical">{l.concept}</a>:l.concept}</h2></div>
  <Illustration id={id} settings={step===0?defaults:settings} values={values} predict={!step}/>
@@ -88,10 +99,11 @@ export default function Experiment({id}:{id:number}){
   update({settings:defaults})
  }}><RotateCcw size={18}/>Reset parameters</Button>}
  {challenge&&<p className="slider-target" role="status">{challenge.label} · Target {challenge.goal} · Now {challenge.now}</p>}
+ {compareDelivery&&<p className="slider-target" role="status">Now · {values[0]} shipped · {values[1]} waiting</p>}
  {m.controls.map(([name,min,max,inc],i)=><label key={name} className={l.slug==='sociotechnical'&&i===1?'approval-slots':undefined}>{name}<output>{settings[i]}</output>
- <Slider aria-label={name} min={min} max={max} step={inc} value={[settings[i]]} onValueChange={([n])=>update({settings:settings.map((v,j)=>i===j?n:v)})}/>
+ <Slider aria-label={name} min={min} max={max} step={inc} value={[settings[i]]} onValueChange={([n])=>changeSettings(settings.map((v,j)=>i===j?n:v))}/>
  <span>{min} <span>{max}</span></span></label>)}
- {step===1&&<a className="experiment-jump" href="#prediction-result">Check the result ↓</a>}
+ {step===1&&<a className="experiment-jump" href="#prediction-result">{compareDelivery?'Compare trials':'Check the result'} ↓</a>}
  </div>}
  {!firstPrediction&&<div className="visual">
  {step===0?<><div className="eyebrow">Starting conditions</div>
@@ -101,8 +113,7 @@ export default function Experiment({id}:{id:number}){
  <div className="compare"><span>Measure</span><span>Initial</span><span>Now</span></div>
  {m.labels.map((label,i)=><div key={label} className="measure">
  <div className="compare"><span>{label}</span><span>{fmt(baseline[i])}</span><b>{fmt(values[i])}</b></div>
- <div className="meter"><div style={{width:(100*values[i]/Math.max(values[i],baseline[i],1))+'%'}}/><i style={{left:(100*baseline[i]/Math.max(values[i],baseline[i],1))+'%'}}/></div></div>)}
- <small>Each bar compares one measure with its initial value, marked by a dark tick.</small></>}
+ </div>)}</>}
  </div>}
  </Card>
  <Card className="question">
@@ -110,10 +121,20 @@ export default function Experiment({id}:{id:number}){
  <div className="eyebrow">Step {step+1} of 4 · {stages[step]}</div>
  {step===0&&<><h2 ref={stepHeading} tabIndex={-1} className="step-heading">Make a prediction</h2><p>{c.ask}</p>
  <Pick options={c.picks} pick={pick} choose={i=>update({pick:i})}/></>}
- {challenge&&<><h2 ref={stepHeading} id="prediction-result" tabIndex={-1} className="step-heading">{pick===c.right?'You called it':'Check the result'}</h2>
+ {step===1&&<><h2 ref={stepHeading} id="prediction-result" tabIndex={-1} className="step-heading">{pick===c.right?'You called it':'Check the result'}</h2>
  <p role="status">{c.picks[pick]&&<>You predicted <b>{c.picks[pick]}</b>. </>}
- {l.slug==='sociotechnical'?'The model shipped ':'At the initial settings, the answer is '}<b>{c.picks[c.right]}</b>. {c.why}</p>
- <Challenge challenge={challenge} settings={settings}/></>}
+ {compareDelivery?'At the start, the team shipped ':'At the initial settings, the answer is '}<b>{c.picks[c.right]}</b>. {c.why}</p>
+ {challenge&&<Challenge challenge={challenge} settings={settings}/>}
+ {compareDelivery&&<div className="delivery-trials">
+  <h3>Which change ships more?</h3>
+  <p>Change one input at a time. Each trial starts from 16 builds and 10 approval slots.</p>
+  {trials.map(({name,max,inputs,shipped},i)=><Button key={name} variant="outline" aria-pressed={inputs.every((v,j)=>settings[j]===v)} onClick={()=>changeSettings(inputs)}>
+   {name} to {max} <span>{p.trials.includes(i)?shipped+' shipped':'Run trial'}</span>
+  </Button>)}
+  <p role="status">Now · {values[0]} shipped · {values[1]} waiting</p>
+  {compared&&<p>More approval slots let all 16 builds ship. More builds alone leave the team waiting for approvals.</p>}
+  <a className="experiment-jump" href="#experiment-controls">Adjust the sliders ↑</a>
+ </div>}</>}
  {step===2&&<Guide id={id} headingRef={stepHeading}/>}
  {step===3&&q&&<><h2 ref={stepHeading} tabIndex={-1} className="step-heading">Practice · {p.round+1} of {practice.length}</h2><p>{q.ask}</p>
  <Pick options={q.picks} pick={p.choice} choose={choice=>update({choice})} disabled={p.checked}/>
@@ -123,7 +144,7 @@ export default function Experiment({id}:{id:number}){
  {graded&&<small><b>{yes?'Correct option':'Incorrect option'} · </b>{why}</small>}</div>)}
  {graded&&<p role="status">{done?'You identified every correct option.':'Review the explanations and try again.'}</p>}</>}
  {step===3&&done&&<AwardLink/>}{step===3&&done?<a className="lessonLink" href={next?.href||'/review/'}>{next?'Next · '+next.title:'Take the field review'}<ArrowRight size={18}/></a>:
- <Button className="next" disabled={step===0&&pick<0||step===3&&(q?p.choice<0:!answers.length)} onClick={advance}>{['Test prediction','Explore the concept','Apply what you learned',q?!p.checked?'Check answer':p.choice!==q.right?'Try again':p.round===2?'Apply to your team':'Next question':graded?'Try again':'Check answers'][step]}<ArrowRight size={18}/></Button>}
+ <Button className="next" disabled={step===0&&pick<0||step===3&&(q?p.choice<0:!answers.length)} onClick={advance}>{['Test prediction',compareDelivery&&!compared?'Skip comparison':'Explore the concept','Apply what you learned',q?!p.checked?'Check answer':p.choice!==q.right?'Try again':p.round===2?'Apply to your team':'Next question':graded?'Try again':'Check answers'][step]}<ArrowRight size={18}/></Button>}
  {step===3&&done&&next&&next.id>=coreLessonCount&&<a className="lessonLink" href={nextCore===undefined?'/review/':lessons[nextCore].href}>Skip optional extensions · {nextCore===undefined?'Field review':lessons[nextCore].title}</a>}
  {step>0&&<Button className="back" onClick={()=>move(step-1)}>Back to {stages[step-1].toLowerCase()}</Button>}
  {step===3&&done&&<Button className="back" onClick={()=>{
@@ -134,7 +155,7 @@ export default function Experiment({id}:{id:number}){
  </Card></div>
  {error&&<p>Local storage unavailable. Progress may be lost on refresh.</p>}
  {!firstPrediction&&<details><summary><Lightbulb size={18}/>Model assumptions</summary><p>{m.formula} These values are illustrative.</p></details>}
- {firstPrediction&&<Aim id={id}/>}
+ {firstPrediction&&<Aim id={id} showTheory={false}/>}
  {firstPrediction?<details className="prediction-theory"><summary>Read the theory and solution</summary><Theory id={id}/></details>:<Theory id={id}/>}
  <div className="pager">{prev&&<a href={prev.href}>← {prev.title}</a>}<a href="/course/">All lessons</a></div>
  </main></>
