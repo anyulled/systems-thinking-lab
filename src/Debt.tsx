@@ -37,7 +37,7 @@ export default function Debt({children}:{children:ReactNode}){
  else update({graded:true,done:correct})
  if(step<3||done)window.scrollTo(0,0)
  }
- return <><Path/><main>
+ return <><Path lessonId={1}/><main>
  <div className="meta"><b>Module 4</b>System dynamics <span>/</span> {numbered(1)}</div>
  <h1>The technical debt trap</h1>
  <p className="intro">Two teams have 100 hours per sprint. Can spending less time on features help a team deliver more?</p>

@@ -36,7 +36,7 @@ export default function Lab({children}:{children:ReactNode}){
  function go(n:number){run(false);update({step:n});window.scrollTo({top:0})}
  const next=(label:string,action:()=>void,disabled=false)=><Button className="next" disabled={disabled} onClick={action}>{label}<ArrowRight size={18}/></Button>
  return <>
- <Path/>
+ <Path lessonId={0}/>
  <main>
  <div className="meta"><b>Module 1</b>Foundations <span>/</span> {numbered(0)}</div>
  <h1>The AI productivity paradox</h1>

@@ -16,7 +16,7 @@ const {name,index}=Astro.props
  <Head title={name}
   description={moduleIntroductions[index]}/>
 </head>
-<body><Path client:load/><main class="module-page">
+<body><Path client:load lessonId={coreTracks[index][0]}/><main class="module-page">
  <a class="back" href="/course/">All modules</a>
  <div class="eyebrow">Module {index+1} of 7 · {coreTracks[index].length} core lessons · {extensionTracks[index].length} optional extensions</div>
  <h1>{name}</h1>

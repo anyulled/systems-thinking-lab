@@ -5,18 +5,23 @@ export const reviewKey='systems-lab:review:v1'
 export const lastKey='systems-lab:last'
 export const activities=[...lessons,{key:checkKey,href:'/diagnostic/',title:'Starting assessment'},{key:reviewKey,href:'/review/',title:'Field review'},{key:kataKey,href:'/kata/',title:'Architecture kata'}]
 export function readProgress(storage:Pick<Storage,'getItem'>){
+ let storageUnavailable=false
+ function read(key:string){
+  try{return storage.getItem(key)}
+  catch{storageUnavailable=true;return null}
+ }
  const states=activities.map(({key})=>{
- try{return JSON.parse(storage.getItem(key)||'null')}catch{return null}
+ try{return JSON.parse(read(key)||'null')}catch{return null}
  })
  const done=states.map((s,i)=>i<lessons.length||i===lessons.length+2?Boolean(s?.done):s?.index===modules.length)
  const active=states.map((s,i)=>!done[i]&&(i<lessons.length||i===lessons.length+2?s&&(s.step>0||s.pick>=0||s.picks?.some?.((a:number[])=>a.length)||(s.inputs&&s.inputs.join()!=="120,6,25")||s.answers?.some?.((a:unknown)=>typeof a==='string'&&a.trim())):s&&(s.index>0||s.pick>=0||s.picked?.length)))
- let last=-1
- try{last=activities.findIndex(a=>a.key===storage.getItem(lastKey))}catch{}
+ const lastActivity=read(lastKey)
+ const last=activities.findIndex(a=>a.key===lastActivity)
  const current=active[last]?last:active.findIndex(Boolean)
  const incomplete=coreOrder.find(id=>!done[id])??-1
  const passed=done[lessons.length+1] && states[lessons.length+1]?.results?.filter?.((v:unknown)=>v===true).length>=Math.ceil(modules.length*.8)
  const next=current>=0?current:incomplete>=0?incomplete:passed?lessons.length+2:lessons.length+1
- return {passed,done,active,next,states,count:done.slice(0,coreLessonCount).filter(Boolean).length,extensionCount:done.slice(coreLessonCount,lessons.length).filter(Boolean).length}
+ return {storageUnavailable,passed,done,active,next,states,count:done.slice(0,coreLessonCount).filter(Boolean).length,extensionCount:done.slice(coreLessonCount,lessons.length).filter(Boolean).length}
 }
 export function remember(key:string){localStorage.setItem(lastKey,key);window.dispatchEvent(new Event('progress-saved'))}
 const extensionOrder=extensionTracks.flat()

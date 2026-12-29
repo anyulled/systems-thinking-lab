@@ -4,18 +4,18 @@ import {depth} from './depth'
 import {order} from './catalog'
 import Mechanism from "./Mechanism"
 import Sources from "./Sources"
-import type {ReactNode} from 'react'
+import type {ReactNode,Ref} from 'react'
 import {lessons} from './catalog'
 import {cases} from './cases'
 import {notes} from './notes'
 import {terms} from './terms'
 import {Reading} from './Path'
 
-export function Guide({id}:{id:number}){
- return <><h2>Check the mechanism</h2><SignCheck id={id}/><a className="library" href="#theory">Read the theory ↓</a></>
+export function Guide({id,headingRef}:{id:number,headingRef?:Ref<HTMLHeadingElement>}){
+ return <><h2 ref={headingRef} tabIndex={-1} className="step-heading">Check the mechanism</h2><SignCheck id={id}/><a className="library" href="#theory">Read the theory ↓</a></>
 }
 export function Aim({id}:{id:number}){
- return <div className="aim"><span><strong>Goal</strong> · {notes[id].goal}</span><a href="#theory">Theory ↓</a><a href={"/studio/?lesson="+(lessons[id].slug||"pipeline")}>Studio ↗</a></div>
+ return <div className="aim"><span><strong>Goal</strong> · {notes[id].goal}</span><div className="aim-links"><a href="#theory">Theory ↓</a><a href={"/studio/?lesson="+(lessons[id].slug||"pipeline")}>Studio ↗</a></div></div>
 }
 export default function Theory({id,children}:{id:number,children?:ReactNode}){
  const l=lessons[id],n=notes[id],c=cases[l.slug]

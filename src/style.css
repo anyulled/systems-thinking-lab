@@ -98,6 +98,40 @@ details[open] summary:after{content:'−'}
 .aim{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0;color:#465974}
 .aim a{white-space:nowrap;font-weight:650}
 .aim+.layout{margin-top:16px;scroll-margin-top:18px}
+.first-prediction .layout{margin-top:16px}
+.first-prediction .lab{position:relative}
+.first-prediction .lab .bar{padding:14px 60px 14px 16px}
+.first-prediction .lab .bar h2{max-width:none}
+.first-prediction .lessonArt figcaption{position:absolute;right:6px;top:3px;padding:0;background:transparent}
+.first-prediction .lessonArt figcaption button{border:0}
+.prediction-theory{max-width:none}
+.reset-sliders{margin-bottom:14px}
+.first-prediction .lessonArt figcaption span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:980px){
+ .first-prediction{padding-top:16px}
+ .first-prediction h1{font-size:clamp(25px,6.8vw,36px);margin:10px 0 6px;text-wrap:balance}
+ .first-prediction .lessonArt>svg{max-height:160px}
+ .first-prediction .question .eyebrow{margin:12px 0 4px}
+ .first-prediction .question h2{font-size:22px}
+ .first-prediction .question p{margin:4px 0 10px}
+ .first-prediction .picks{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .first-prediction .picks .option{margin:0;justify-content:center;padding:8px;min-height:48px}
+ .first-prediction .next{margin-top:14px}
+}
+@media(max-width:360px){
+ .first-prediction{padding-top:8px}
+ .first-prediction .meta{gap:4px;font-size:12px}
+ .first-prediction .meta b{padding:4px}
+ .first-prediction h1{font-size:22px}
+ .first-prediction .lab .bar h2{font-size:16px}
+ .first-prediction .lab .bar{padding:12px 54px 12px 14px}
+ .first-prediction .lessonArt figcaption{top:0}
+ .first-prediction .layout{margin-top:10px;gap:10px}
+ .first-prediction .question{padding:12px}
+ .first-prediction .question .eyebrow{margin:8px 0 2px}
+ .first-prediction .question p{font-size:14px;margin:2px 0 8px}
+ .first-prediction .next{margin-top:8px}
+}
 .step-heading,#experiment-controls{scroll-margin-top:24px}
 .experiment-jump,.slider-target{display:none}
 .slider-target{margin-bottom:16px;font-weight:650;color:var(--ink);text-wrap:balance}
@@ -110,7 +144,7 @@ details[open] summary:after{content:'−'}
 .theory{margin-top:32px;padding:clamp(20px,4vw,48px);scroll-margin-top:16px}
 .theory .eyebrow{margin-top:0}.theory h2{font-size:clamp(26px,3vw,38px)}
 .theory h3{margin:22px 0 10px}.theory p{line-height:1.75;color:#34455f;margin:12px 0 20px}
-.theory .lead{max-width:66ch;font-size:18px}
+.theory .lead{max-width:50ch;font-size:18px}
 .theory .deep p,.visual p{text-wrap:balance}
 .theory dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:16px;margin:26px 0}
 .theory dl div{background:#f6f9ff;padding:18px;border-radius:12px}
@@ -199,6 +233,11 @@ html.dark{color-scheme:dark;--paper:#172334;--ink:#eef4ff;--line:#36465c;--blue:
 }
 .studioLinks{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.studioLinks a{margin:0}
 .aim{flex-wrap:wrap}.aim span{flex:1 1 60%}
+.aim-links{display:flex;gap:16px}
+@media(max-width:650px){.aim span{flex-basis:100%}}
+.knobs .reset-sliders{min-height:44px}
+.knobs .approval-slots output{color:#8c5400}
+.dark .knobs .approval-slots output{color:#ffd177}
 .kata .layout,.kata section,.kata>p{margin:24px 0}
 .kata textarea{margin-top:16px;border:1px solid #8896b0;background:transparent;font:inherit;line-height:1.55;border-radius:12px;padding:14px;width:100%;resize:vertical;color:inherit}
 .kata .knobs{display:grid;grid-template-columns:1fr;gap:20px;padding:18px 0}
@@ -302,6 +341,9 @@ a.lessonLink.award-link{gap:12px;border:1px solid var(--line)}
 .module-index-card{display:flex;align-items:center;gap:14px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);scroll-margin-top:16px;transition:border-color .15s,background .15s}
 .module-index-card:hover{border-color:var(--blue);background:var(--wash)}
 .module-index-card:target{border-color:var(--blue)}
+.module-index-card[aria-current]{background:var(--wash);border-color:var(--blue)}
+.module-index-card[aria-current] small{color:var(--blue);font-weight:700}
+.storage-warning{margin:12px 0;padding:14px;background:var(--wash);color:var(--ink);border-radius:12px}
 .module-index-copy{flex:1;min-width:0}
 .module-index-copy>small{font-size:12px;color:var(--muted)}
 .module-index-copy h3{margin:3px 0 6px;font:800 18px/1.26 'Manrope Variable',sans-serif;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
@@ -314,7 +356,8 @@ a.lessonLink.award-link{gap:12px;border:1px solid var(--line)}
 .course-tools{margin:30px 0 0}
 .course-tools h3{margin:22px 0 10px;font-size:18px;font-weight:750}
 .course-tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-@media(min-width:981px){.course-tools-grid.optional-practice{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.course-tools h4{margin:16px 0 8px;font-size:15px;font-weight:650;color:var(--muted)}
+.course-tools-grid>.lessonLink:only-child{grid-column:1/-1}
 .course-tools-grid .lessonLink{margin:0;display:block;padding:13px}
 .course-tools-grid .award-link{display:flex}
 .course-tools-grid .lessonLink small{margin-top:3px;color:var(--muted)}

@@ -51,39 +51,49 @@ export default function Experiment({id}:{id:number}){
   focusStep.current=false
   stepHeading.current?.focus({preventScroll:true})
   stepHeading.current?.scrollIntoView({block:'start'})
- },[step])
+ },[step,p.round,done])
  const q=practice[p.round]
  const values=step===0?baseline:m.run(settings[0],settings[1])
  const challenge=step===1?sliderChallenge(id,values):null
  const correct=c.options.every(([,yes],i)=>yes===answers.includes(i))
  const move=(n:number)=>{
-  focusStep.current=n===0||n===1
+  focusStep.current=true
   update({step:n})
-  if(!focusStep.current)window.scrollTo(0,0)
  }
  function advance(){
  if(step<3)move(step+1)
  else if(q){
  if(!p.checked)update({checked:true})
- else update({round:p.round+Number(p.choice===q.right),checked:false,choice:-1})
- }else if(graded)update({answers:[],graded:false})
- else update({graded:true,done:correct})
+ else{
+  focusStep.current=p.choice===q.right
+  update({round:p.round+Number(p.choice===q.right),checked:false,choice:-1})
  }
- return <><Path/><main>
+ }else if(graded)update({answers:[],graded:false})
+ else{
+  focusStep.current=correct
+  update({graded:true,done:correct})
+ }
+ }
+ const firstPrediction=l.slug==='sociotechnical'&&step===0
+ return <><Path lessonId={id}/><main className={firstPrediction?'first-prediction':undefined}>
  <div className="meta"><b>Module {topic(id)+1}</b>{modules[topic(id)]} <span>/</span> {numbered(id)}</div>
- <h1>{l.title}</h1><p className="intro">{c.intro}</p>
- <Aim id={id}/><div className="layout" id="simulation">
+ <h1>{l.title}</h1><p className="intro">{firstPrediction?'Each build needs one approval.':c.intro}</p>
+ {!firstPrediction&&<Aim id={id}/>}<div className="layout" id="simulation">
  <Card className="lab">
- <div className="bar"><h2>{l.slug==='sociotechnical'?<a href="/glossary/#sociotechnical">{l.concept}</a>:l.concept}</h2><Button className="reset" title="Reset parameters" aria-label="Reset parameters" onClick={()=>update({settings:defaults})}><RotateCcw size={18}/></Button></div>
+ <div className="bar"><h2>{l.slug==='sociotechnical'?<a href="/glossary/#sociotechnical">{l.concept}</a>:l.concept}</h2></div>
  <Illustration id={id} settings={step===0?defaults:settings} values={values} predict={!step}/>
  {step>0&&<div className="knobs" id="experiment-controls" tabIndex={-1}>
+ {settings.some((value,i)=>value!==defaults[i])&&<Button className="reset-sliders" variant="outline" onClick={event=>{
+  event.currentTarget.parentElement?.querySelector<HTMLElement>('[role="slider"]')?.focus()
+  update({settings:defaults})
+ }}><RotateCcw size={18}/>Reset parameters</Button>}
  {challenge&&<p className="slider-target" role="status">{challenge.label} · Target {challenge.goal} · Now {challenge.now}</p>}
- {m.controls.map(([name,min,max,inc],i)=><label key={name}>{name}<output>{settings[i]}</output>
+ {m.controls.map(([name,min,max,inc],i)=><label key={name} className={l.slug==='sociotechnical'&&i===1?'approval-slots':undefined}>{name}<output>{settings[i]}</output>
  <Slider aria-label={name} min={min} max={max} step={inc} value={[settings[i]]} onValueChange={([n])=>update({settings:settings.map((v,j)=>i===j?n:v)})}/>
  <span>{min} <span>{max}</span></span></label>)}
  {step===1&&<a className="experiment-jump" href="#prediction-result">Check the result ↓</a>}
  </div>}
- <div className="visual">
+ {!firstPrediction&&<div className="visual">
  {step===0?<><div className="eyebrow">Starting conditions</div>
  <div className="starting">{m.controls.map(([name,,,,v])=><div key={name}><strong>{v}</strong>{name}</div>)}</div>
  <p>{m.formula}</p></>:<>
@@ -93,7 +103,7 @@ export default function Experiment({id}:{id:number}){
  <div className="compare"><span>{label}</span><span>{fmt(baseline[i])}</span><b>{fmt(values[i])}</b></div>
  <div className="meter"><div style={{width:(100*values[i]/Math.max(values[i],baseline[i],1))+'%'}}/><i style={{left:(100*baseline[i]/Math.max(values[i],baseline[i],1))+'%'}}/></div></div>)}
  <small>Each bar compares one measure with its initial value, marked by a dark tick.</small></>}
- </div>
+ </div>}
  </Card>
  <Card className="question">
  <Progress aria-label="Step progress" value={(step+1)*25}/>
@@ -104,11 +114,11 @@ export default function Experiment({id}:{id:number}){
  <p role="status">{c.picks[pick]&&<>You predicted <b>{c.picks[pick]}</b>. </>}
  {l.slug==='sociotechnical'?'The model shipped ':'At the initial settings, the answer is '}<b>{c.picks[c.right]}</b>. {c.why}</p>
  <Challenge challenge={challenge} settings={settings}/></>}
- {step===2&&<Guide id={id}/>}
- {step===3&&q&&<><h2>Practice · {p.round+1} of {practice.length}</h2><p>{q.ask}</p>
+ {step===2&&<Guide id={id} headingRef={stepHeading}/>}
+ {step===3&&q&&<><h2 ref={stepHeading} tabIndex={-1} className="step-heading">Practice · {p.round+1} of {practice.length}</h2><p>{q.ask}</p>
  <Pick options={q.picks} pick={p.choice} choose={choice=>update({choice})} disabled={p.checked}/>
  {p.checked&&<p role="status"><b>{p.choice===q.right?'Correct. ':'Review your answer. '}{q.picks[q.right]}.</b> {q.why}</p>}</>}
- {step===3&&!q&&<><h2>{done?'Lesson complete':'Apply the concept'}</h2><p>{c.quiz} <b>Select all that apply.</b></p>
+ {step===3&&!q&&<><h2 ref={stepHeading} tabIndex={-1} className="step-heading">{done?'Lesson complete':'Apply the concept'}</h2><p>{c.quiz} <b>Select all that apply.</b></p>
  {c.options.map(([v,yes,why],i)=><div key={v}><Multi text={v} disabled={graded} checked={answers.includes(i)} toggle={()=>update({answers:answers.includes(i)?answers.filter(j=>i!==j):[...answers,i]})}/>
  {graded&&<small><b>{yes?'Correct option':'Incorrect option'} · </b>{why}</small>}</div>)}
  {graded&&<p role="status">{done?'You identified every correct option.':'Review the explanations and try again.'}</p>}</>}
@@ -116,11 +126,16 @@ export default function Experiment({id}:{id:number}){
  <Button className="next" disabled={step===0&&pick<0||step===3&&(q?p.choice<0:!answers.length)} onClick={advance}>{['Test prediction','Explore the concept','Apply what you learned',q?!p.checked?'Check answer':p.choice!==q.right?'Try again':p.round===2?'Apply to your team':'Next question':graded?'Try again':'Check answers'][step]}<ArrowRight size={18}/></Button>}
  {step===3&&done&&next&&next.id>=coreLessonCount&&<a className="lessonLink" href={nextCore===undefined?'/review/':lessons[nextCore].href}>Skip optional extensions · {nextCore===undefined?'Field review':lessons[nextCore].title}</a>}
  {step>0&&<Button className="back" onClick={()=>move(step-1)}>Back to {stages[step-1].toLowerCase()}</Button>}
- {step===3&&done&&<Button className="back" onClick={()=>{set(initial);window.scrollTo(0,0)}}>Restart lesson</Button>}
+ {step===3&&done&&<Button className="back" onClick={()=>{
+  if(!window.confirm('Restart this lesson? This will clear your answers, slider settings and completion for this lesson.'))return
+  focusStep.current=true
+  set(initial)
+ }}>Restart lesson</Button>}
  </Card></div>
  {error&&<p>Local storage unavailable. Progress may be lost on refresh.</p>}
- <details><summary><Lightbulb size={18}/>Model assumptions</summary><p>{m.formula} These values are illustrative.</p></details>
- <Theory id={id}/>
+ {!firstPrediction&&<details><summary><Lightbulb size={18}/>Model assumptions</summary><p>{m.formula} These values are illustrative.</p></details>}
+ {firstPrediction&&<Aim id={id}/>}
+ {firstPrediction?<details className="prediction-theory"><summary>Read the theory and solution</summary><Theory id={id}/></details>:<Theory id={id}/>}
  <div className="pager">{prev&&<a href={prev.href}>← {prev.title}</a>}<a href="/course/">All lessons</a></div>
  </main></>
 }

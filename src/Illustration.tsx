@@ -255,7 +255,8 @@ export default function Illustration({id,settings:[a,b],values:v,predict=false}:
  caption=id===57?'Blue teams initiate adoption. Green teams join in the first round. White teams remain outside.':id===42?'One box per cell, with unavailable cells marked in coral. The outer boundary contains the whole fleet.':'Each box is a product group. Green cases stay local and gold cases escalate.'
  }else if([35,40,50,51,52,55,64].includes(id)){
  art=<>{chip(80,87,I,blue,39)}{path(130,216,87,a>0)}{chip(265,87,J,gold,39)}{path(313,383,87,p>0)}
- {tank(448,p,limit,green,'Result')}{label(80,167,a)}{label(263,167,b)}</>
+ {tank(448,p,limit,green,'Result')}{label(80,167,predict&&slug==='sociotechnical'?a+' builds':a,20)}
+ {label(263,167,predict&&slug==='sociotechnical'?b+' approval slots':b,20)}</>
  }else if([38,44,45,46,47,61,62,63].includes(id)){
  art=<>{chip(83,68,I,blue)}{path(125,231,68)}{chip(267,68,J,gold)}{path(310,412,68)}{chip(457,68,Check,green)}
  {label(84,127,a)}{label(268,127,b)}{label(459,127,predict?'?':fmt(p))}
