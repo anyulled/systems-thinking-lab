@@ -1,5 +1,5 @@
 import {kataKey} from "./kata.ts"
-import {lessons,modules,order,coreOrder,coreLessonCount} from './catalog.ts'
+import {lessons,modules,extensionTracks,coreOrder,coreLessonCount} from './catalog.ts'
 export const checkKey='systems-lab:diagnostic:v1'
 export const reviewKey='systems-lab:review:v1'
 export const lastKey='systems-lab:last'
@@ -19,7 +19,10 @@ export function readProgress(storage:Pick<Storage,'getItem'>){
  return {passed,done,active,next,states,count:done.slice(0,coreLessonCount).filter(Boolean).length,extensionCount:done.slice(coreLessonCount,lessons.length).filter(Boolean).length}
 }
 export function remember(key:string){localStorage.setItem(lastKey,key);window.dispatchEvent(new Event('progress-saved'))}
-export const numbered=(id:number)=>'Experiment '+(order.indexOf(id)+1)+' of '+lessons.length+' · '+(id<coreLessonCount?'Core lesson':'Optional extension')
+const extensionOrder=extensionTracks.flat()
+export const numbered=(id:number)=>id<coreLessonCount
+ ?'Core lesson '+(coreOrder.indexOf(id)+1)+' of '+coreOrder.length
+ :'Optional extension '+(extensionOrder.indexOf(id)+1)+' of '+extensionOrder.length
 
 export const awardKey='systems-lab:certificate:v1'
 export function eligible(p:ReturnType<typeof readProgress>){

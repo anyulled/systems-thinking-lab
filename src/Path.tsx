@@ -4,7 +4,7 @@ import {useState,useEffect} from 'react'
 import {lessons,modules,resources,tracks,coreTracks,extensionTracks,coreLessonCount} from './catalog'
 import {mediaForModule} from './media'
 import VideoLink from './VideoLink'
-import {moduleHref,moduleIntroductions} from './module-info'
+import {moduleHref,moduleOutcomes} from './module-info'
 export const debtKey=lessons[1].key
 export function Reading({index}:{index:number}){
  const r=resources[index]
@@ -32,11 +32,12 @@ function useCourseProgress(){
 }
 function ModuleIndex({p,compact=false}:{p:ReturnType<typeof readProgress>;compact?:boolean}){
  return <div className={compact?'module-index compact-index':'module-index'}>{modules.slice(0,7).map((name,i)=>{
- const ids=coreTracks[i],count=ids.filter(id=>p.done[id]).length,asset=mediaForModule(i)[0]
+ const ids=coreTracks[i],count=ids.filter(id=>p.done[id]).length
+ const active=tracks[i].includes(p.next)&&p.active[p.next]?p.next:tracks[i].find(id=>p.active[id])
  return <a className="module-index-card" href={moduleHref(i)} key={name} id={compact?undefined:'module-'+(i+1)}>
- {!compact&&asset&&<img className="module-index-thumbnail" src={asset.poster} alt="" width={1280} height={720} loading="lazy"/>}
  <div className="module-index-copy"><small>Module {i+1}</small><h3>{name}</h3>
- {!compact&&<p>{moduleIntroductions[i]}</p>}
+ {!compact&&<p>{moduleOutcomes[i]}</p>}
+ {active!==undefined&&<p className="module-active">In progress · {lessons[active].title} · Step {p.states[active].step+1} of 4</p>}
  <div className="module-index-status"><span>{count}/{ids.length} core lessons</span>{!compact&&<span>{extensionTracks[i].length} extensions · {mediaForModule(i).length} video</span>}</div>
  <Progress aria-label={name+' progress'} value={count/ids.length*100}/></div>
  <ChevronRight className="module-chevron" size={20} aria-hidden="true"/>

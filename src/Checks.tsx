@@ -37,15 +37,20 @@ export function Decision({id}:{id:number}){
  const item=t?[t.ask,t.picks[t.right],t.picks[1-t.right],t.why]:checks[id]
  return <div id="practice"><h3>Team decision</h3><Quick item={item} id={id+1}/></div>
 }
-export function Challenge({id,settings,values}:{id:number,settings:number[],values:number[]}){
+export function sliderChallenge(id:number,values:number[]){
  const m=models[lessons[id].slug], [a,b]=m.controls
  const sample=m.run(a[4],b[4])
  const test=[[a[2],b[4]],[a[1],b[4]],[a[4],b[2]],[a[4],b[1]],[a[2],b[2]],[a[1],b[1]]].map(([x,y])=>m.run(x,y)).find(v=>v.some((n,i)=>i<3&&Math.abs(n-sample[i])>.01))!
  const i=m.labels.findIndex((_,i)=>Math.abs(test[i]-sample[i])>.01)
  const goal=+test[i].toFixed(2),now=+values[i].toFixed(2)
- return <div className="hint"><b>Slider challenge</b><p>Set {m.labels[i].toLowerCase()} to {goal}. Adjust either control.</p>
+ return {m,label:m.labels[i],goal,now}
+}
+export function Challenge({challenge,settings}:{challenge:ReturnType<typeof sliderChallenge>,settings:number[]}){
+ const {m,label,goal,now}=challenge
+ const [a,b]=m.controls
+ return <div className="hint"><b>Slider challenge</b><p>Set {label.toLowerCase()} to {goal}. Adjust either control.</p>
  <a className="experiment-jump" href="#experiment-controls">Adjust the sliders ↑</a>
- <div role="status">{now===goal?'Target reached. ':now<goal?'Below target. ':'Above target. '}{m.labels[i]} = {now} at {a[0].toLowerCase()} {settings[0]} and {b[0].toLowerCase()} {settings[1]}.</div>
+ <div role="status">{now===goal?'Target reached. ':now<goal?'Below target. ':'Above target. '}{label} = {now} at {a[0].toLowerCase()} {settings[0]} and {b[0].toLowerCase()} {settings[1]}.</div>
  <details><summary>Model hint</summary>{m.formula}</details></div>
 }
 export function Classify({slug}:{slug:string}){

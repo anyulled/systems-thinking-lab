@@ -17,7 +17,7 @@ const chip=(x:number,y:number,Icon:LucideIcon,c=blue,r=32)=> <g transform={'tran
  <path d="M-23 -25h36" stroke="white" opacity=".7" strokeWidth="3"/>
  <Icon x="-18" y="-18" width={36} height={36} stroke={ink} strokeWidth={2}/></g>
 function reservoir(x:number,n:number,max:number,c:string,name:string,hidden:boolean){
- const h=94*Math.min(1,n/max)
+ const h=hidden?0:94*Math.min(1,n/max)
  return <g transform={'translate('+x+' 0)'}>
  <ellipse cy="152" rx="57" ry="7" fill="var(--wire)" opacity=".15" stroke="none"/>
  <rect x="-48" y="36" width="96" height="110" rx="10" fill="#e1edfc"/>
